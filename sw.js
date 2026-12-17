@@ -1,5 +1,5 @@
-// AgriWeather PWA Service Worker v7 - Interactive Manual Soil Lab
-const CACHE_NAME = 'agriweather-cache-v7';
+// AgriWeather PWA Service Worker v8 - Strict Bilingual (English / Hindi)
+const CACHE_NAME = 'agriweather-cache-v8';
 const ASSETS_TO_CACHE = [
   './manifest.json',
   './static/crop_weather_bg.jpg',

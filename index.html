@@ -14,7 +14,7 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -69,7 +69,7 @@
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text-main);
             min-height: 100vh;
             background: #0f172a url('./static/crop_weather_bg.jpg') no-repeat center center fixed;
@@ -219,6 +219,28 @@
         .nav-apk-pill:hover {
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+        }
+
+        .nav-lang-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface-card);
+            color: var(--text-main);
+            border: 1px solid var(--surface-border);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .nav-lang-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--surface-hover);
         }
 
         /* Section Headings - 100% High Contrast & Readable */
@@ -1038,28 +1060,34 @@
                 <i class="fa-solid fa-seedling"></i>
             </div>
             <div class="brand-title">
-                AgriWeather
+                <span data-i18n="brandName">AgriWeather</span>
                 <span class="live-pill">
                     <span class="pulse-dot"></span>
-                    <span id="headerIotStatus">Online</span>
+                    <span id="headerIotStatus" data-i18n="statusOnline">Online</span>
                 </span>
             </div>
         </div>
 
         <div class="header-controls">
+            <!-- Full Language Switcher (English <-> Hindi) -->
+            <button type="button" class="nav-lang-pill" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Language">
+                <i class="fa-solid fa-language"></i>
+                <span id="langToggleText">Hindi</span>
+            </button>
+
             <!-- Download APK Button -->
-            <a href="./SmartFarming_v2.apk" download class="nav-apk-pill" title="Download Android App (Zero CORS restrictions)">
+            <a href="./SmartFarming_v2.apk" download class="nav-apk-pill" id="apkDownloadBtn" title="Download Android App">
                 <i class="fa-brands fa-android"></i>
-                <span>Get App</span>
+                <span data-i18n="getApp">Get App</span>
             </a>
 
             <!-- Night / Light Mode Toggle -->
             <button class="nav-icon-btn" id="themeToggle" onclick="toggleDarkMode()" title="Toggle Dark / Light Mode">
-                <i class="fa-solid fa-moon"></i>
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
             </button>
 
             <!-- Hardware Settings Modal Button -->
-            <button class="nav-icon-btn" onclick="openIotModal()" title="Hardware Configuration (ESP8266 & Telegram)">
+            <button class="nav-icon-btn" id="settingsBtn" onclick="openIotModal()" title="Hardware Configuration">
                 <i class="fa-solid fa-gear"></i>
             </button>
         </div>
@@ -1073,32 +1101,33 @@
                 <input type="text" id="cityInput" placeholder="Enter farm location (e.g., Kanpur, Punjab, Delhi, California)..." autocomplete="off" required>
             </div>
             <button type="submit" class="btn-primary">
-                <i class="fa-solid fa-cloud-sun"></i> Check Weather
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span data-i18n="checkWeather">Check Weather</span>
             </button>
-            <button type="button" class="btn-gps" onclick="fetchByCurrentLocation()" title="Detect current GPS location">
-                <i class="fa-solid fa-location-crosshairs"></i> My Location
+            <button type="button" class="btn-gps" id="myLocationBtn" onclick="fetchByCurrentLocation()" title="Detect current GPS location">
+                <i class="fa-solid fa-location-crosshairs"></i>
+                <span data-i18n="myLocation">My Location</span>
             </button>
         </form>
 
         <div class="quick-presets">
-            <span>Quick Regions:</span>
-            <div class="preset-chip" onclick="searchCity('Kanpur')">Kanpur (Project Site)</div>
-            <div class="preset-chip" onclick="searchCity('Punjab')">Punjab</div>
-            <div class="preset-chip" onclick="searchCity('Delhi')">Delhi</div>
-            <div class="preset-chip" onclick="searchCity('Bengaluru')">Bengaluru</div>
-            <div class="preset-chip" onclick="searchCity('California')">California</div>
-            <div class="preset-chip" onclick="searchCity('London')">London</div>
+            <span data-i18n="quickRegions">Quick Regions:</span>
+            <div class="preset-chip" onclick="searchCity('Kanpur')" data-i18n="cityKanpur">Kanpur (Project Site)</div>
+            <div class="preset-chip" onclick="searchCity('Punjab')" data-i18n="cityPunjab">Punjab</div>
+            <div class="preset-chip" onclick="searchCity('Delhi')" data-i18n="cityDelhi">Delhi</div>
+            <div class="preset-chip" onclick="searchCity('Bengaluru')" data-i18n="cityBengaluru">Bengaluru</div>
+            <div class="preset-chip" onclick="searchCity('California')" data-i18n="cityCalifornia">California</div>
+            <div class="preset-chip" onclick="searchCity('London')" data-i18n="cityLondon">London</div>
         </div>
     </section>
 
-    <!-- SECTION 1: IoT Live Telemetry Grid -->
     <!-- SECTION 1: Interactive Soil & Farm Telemetry Lab -->
     <div class="section-header">
         <div class="section-title">
             <i class="fa-solid fa-seedling"></i>
-            <span>Soil Moisture & pH Interactive Laboratory</span>
+            <span data-i18n="sec1Title">Soil Moisture & pH Interactive Laboratory</span>
         </div>
-        <span class="section-subtitle">Direct Manual Input & Real-Time Farm Reaction Simulator</span>
+        <span class="section-subtitle" data-i18n="sec1Subtitle">Direct Manual Input & Real-Time Farm Reaction Simulator</span>
     </div>
 
     <section class="iot-panel">
@@ -1106,7 +1135,7 @@
             <div class="iot-header-info">
                 <h3>
                     <i class="fa-solid fa-sliders" style="color: var(--primary);"></i>
-                    Manual Soil Parameter Lab & Live Display
+                    <span data-i18n="iotLabTitle">Manual Soil Parameter Lab & Live Display</span>
                 </h3>
                 <p id="iotLastUpdated" style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">
                     Type custom moisture or pH values below, or drag sliders to see immediate crop and relay reactions.
@@ -1114,7 +1143,8 @@
             </div>
             <div class="iot-status-badge">
                 <span class="badge-auto-sync" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981; font-weight: 700;">
-                    <i class="fa-solid fa-flask"></i> Interactive Mode Active
+                    <i class="fa-solid fa-flask"></i>
+                    <span data-i18n="interactiveModeActive">Interactive Mode Active</span>
                 </span>
             </div>
         </div>
@@ -1127,7 +1157,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                         <label style="font-size: 14px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 8px;">
                             <i class="fa-solid fa-droplet" style="color: #0284c7;"></i>
-                            Enter Soil Moisture Level:
+                            <span data-i18n="enterMoistLabel">Enter Soil Moisture Level:</span>
                         </label>
                         <div style="display: flex; align-items: center; gap: 6px;">
                             <input type="number" id="manualMoistInput" min="0" max="100" value="45" oninput="onManualMoistChange(this.value)"
@@ -1137,10 +1167,10 @@
                     </div>
                     <input type="range" class="ph-slider" id="moistSlider" min="0" max="100" step="1" value="45" oninput="onManualMoistChange(this.value)" style="margin-bottom: 10px; width: 100%;">
                     <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-                        <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Quick Presets:</span>
-                        <div class="preset-chip" onclick="onManualMoistChange(18)">🌵 Dry (18% - Pump ON)</div>
-                        <div class="preset-chip" onclick="onManualMoistChange(50)">🌾 Optimal (50% - Pump OFF)</div>
-                        <div class="preset-chip" onclick="onManualMoistChange(85)">💧 Wet (85% - Saturated)</div>
+                        <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);" data-i18n="quickPresets">Quick Presets:</span>
+                        <div class="preset-chip" onclick="onManualMoistChange(18)" data-i18n="moistDryPreset">🌵 Dry (18% - Pump ON)</div>
+                        <div class="preset-chip" onclick="onManualMoistChange(50)" data-i18n="moistOptPreset">🌾 Optimal (50% - Pump OFF)</div>
+                        <div class="preset-chip" onclick="onManualMoistChange(85)" data-i18n="moistWetPreset">💧 Wet (85% - Saturated)</div>
                     </div>
                 </div>
 
@@ -1149,20 +1179,20 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                         <label style="font-size: 14px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 8px;">
                             <i class="fa-solid fa-flask-vial" style="color: #8b5cf6;"></i>
-                            Enter Soil pH Value:
+                            <span data-i18n="enterPhLabel">Enter Soil pH Value:</span>
                         </label>
                         <div style="display: flex; align-items: center; gap: 6px;">
-                            <input type="number" id="manualPhInput" min="3.0" max="10.0" step="0.1" value="6.2" oninput="onManualPhChange(this.value)"
+                            <input type="number" id="manualPhInput" min="3.0" max="10.0" step="0.1" value="5.9" oninput="onManualPhChange(this.value)"
                                    style="width: 70px; padding: 6px 10px; font-size: 15px; font-weight: 800; text-align: center; border-radius: 10px; border: 2px solid #8b5cf6; background: var(--surface); color: var(--text-main);">
-                            <span style="font-weight: 800; font-size: 15px; color: #8b5cf6;">pH</span>
+                            <span style="font-weight: 800; font-size: 15px; color: #8b5cf6;" data-i18n="phUnit">pH</span>
                         </div>
                     </div>
-                    <input type="range" class="ph-slider" id="phTopSlider" min="3.0" max="10.0" step="0.1" value="6.2" oninput="onManualPhChange(this.value)" style="margin-bottom: 10px; width: 100%;">
+                    <input type="range" class="ph-slider" id="phTopSlider" min="3.0" max="10.0" step="0.1" value="5.9" oninput="onManualPhChange(this.value)" style="margin-bottom: 10px; width: 100%;">
                     <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-                        <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Quick Presets:</span>
-                        <div class="preset-chip" onclick="onManualPhChange(4.8)">🔴 Acidic (4.8 - Lime)</div>
-                        <div class="preset-chip" onclick="onManualPhChange(6.5)">🟢 Balanced (6.5 - Ideal)</div>
-                        <div class="preset-chip" onclick="onManualPhChange(8.2)">🟡 Alkaline (8.2 - Gypsum)</div>
+                        <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);" data-i18n="quickPresets">Quick Presets:</span>
+                        <div class="preset-chip" onclick="onManualPhChange(4.8)" data-i18n="topPhAcidPreset">🔴 Acidic (4.8 - Lime)</div>
+                        <div class="preset-chip" onclick="onManualPhChange(6.5)" data-i18n="topPhBalPreset">🟢 Balanced (6.5 - Ideal)</div>
+                        <div class="preset-chip" onclick="onManualPhChange(8.2)" data-i18n="topPhAlkPreset">🟡 Alkaline (8.2 - Gypsum)</div>
                     </div>
                 </div>
             </div>
@@ -1173,7 +1203,7 @@
             <div class="telemetry-card">
                 <div class="telemetry-top">
                     <div>
-                        <div class="telemetry-title">Soil Moisture (नमी)</div>
+                        <div class="telemetry-title" data-i18n="tileMoistTitle">Soil Moisture</div>
                         <div class="telemetry-value">
                             <span id="moistVal">45</span>
                             <span class="telemetry-unit">%</span>
@@ -1188,7 +1218,7 @@
                 </div>
                 <div class="telemetry-footer" style="margin-top: 8px;">
                     <span id="moistStatusText" style="font-weight: 700; color: var(--primary);">Optimal Hydration</span>
-                    <span>Analog Probe (A0)</span>
+                    <span data-i18n="moistProbe">Analog Probe (A0)</span>
                 </div>
             </div>
 
@@ -1196,7 +1226,7 @@
             <div class="telemetry-card">
                 <div class="telemetry-top">
                     <div>
-                        <div class="telemetry-title">Water Pump (मोटर / रिले)</div>
+                        <div class="telemetry-title" data-i18n="tilePumpTitle">Water Pump</div>
                         <div class="telemetry-value" id="pumpVal">OFF</div>
                     </div>
                     <div class="telemetry-icon icon-pump">
@@ -1209,9 +1239,10 @@
                     </span>
                 </div>
                 <div class="telemetry-footer" style="margin-top: 8px;">
-                    <span>Auto-triggers when Soil &lt; 30%</span>
+                    <span data-i18n="pumpAutoNote">Auto-triggers when Soil &lt; 30%</span>
                     <button type="button" onclick="togglePumpManual()" class="preset-chip" style="font-size: 11px; padding: 2px 8px;">
-                        <i class="fa-solid fa-hand"></i> Toggle
+                        <i class="fa-solid fa-hand"></i>
+                        <span data-i18n="toggleBtn">Toggle</span>
                     </button>
                 </div>
             </div>
@@ -1220,7 +1251,7 @@
             <div class="telemetry-card">
                 <div class="telemetry-top">
                     <div>
-                        <div class="telemetry-title">Farm Lamp (प्रकाश / हीटिंग)</div>
+                        <div class="telemetry-title" data-i18n="tileLampTitle">Farm Lamp</div>
                         <div class="telemetry-value" id="lampVal">OFF</div>
                     </div>
                     <div class="telemetry-icon icon-lamp">
@@ -1233,9 +1264,10 @@
                     </span>
                 </div>
                 <div class="telemetry-footer" style="margin-top: 8px;">
-                    <span>LDR Darkness Controlled</span>
+                    <span data-i18n="lampAutoNote">LDR Darkness Controlled</span>
                     <button type="button" onclick="toggleLampManual()" class="preset-chip" style="font-size: 11px; padding: 2px 8px;">
-                        <i class="fa-solid fa-hand"></i> Toggle
+                        <i class="fa-solid fa-hand"></i>
+                        <span data-i18n="toggleBtn">Toggle</span>
                     </button>
                 </div>
             </div>
@@ -1244,10 +1276,10 @@
             <div class="telemetry-card">
                 <div class="telemetry-top">
                     <div>
-                        <div class="telemetry-title">Soil pH (मृदा पीएच)</div>
+                        <div class="telemetry-title" data-i18n="tilePhTitle">Soil pH</div>
                         <div class="telemetry-value">
-                            <span id="phValDisplay">6.20</span>
-                            <span class="telemetry-unit">pH</span>
+                            <span id="phValDisplay">5.90</span>
+                            <span class="telemetry-unit" data-i18n="phUnit">pH</span>
                         </div>
                     </div>
                     <div class="telemetry-icon icon-ph">
@@ -1255,13 +1287,13 @@
                     </div>
                 </div>
                 <div>
-                    <span class="telemetry-badge" id="phBadge" style="background:#dcfce7; color:#16a34a;">
-                        <i class="fa-solid fa-circle-check"></i> Balanced / Neutral
+                    <span class="telemetry-badge" id="phBadge" style="background:#fee2e2; color:#dc2626;">
+                        <i class="fa-solid fa-circle-exclamation"></i> Acidic Soil
                     </span>
                 </div>
                 <div class="telemetry-footer" style="margin-top: 8px;">
-                    <span id="phSourceText"><i class="fa-solid fa-flask" style="color:#8b5cf6;"></i> Target: 6.20 pH</span>
-                    <span>Agronomic Engine</span>
+                    <span id="phSourceText"><i class="fa-solid fa-flask" style="color:#8b5cf6;"></i> Target: 5.90 pH</span>
+                    <span data-i18n="phEngineLabel">Agronomic Engine</span>
                 </div>
             </div>
         </div>
@@ -1271,9 +1303,9 @@
     <div class="section-header">
         <div class="section-title">
             <i class="fa-solid fa-prescription-bottle-medical"></i>
-            Soil pH Neutralization & Prescription Center
+            <span data-i18n="sec2Title">Soil pH Neutralization & Prescription Center</span>
         </div>
-        <div style="font-size: 13px; color: var(--text-muted);">
+        <div class="section-subtitle" data-i18n="sec2Subtitle">
             Scientific Soil Health & Chemical Amendment Calculator
         </div>
     </div>
@@ -1282,19 +1314,19 @@
         <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
             <div>
                 <h3 id="rxCategoryTitle" style="font-size: 20px; font-weight: 800; color: var(--text-main);">
-                    Moderately Acidic Soil (pH 5.40)
+                    Moderately Acidic Soil (pH 5.90)
                 </h3>
-                <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;" data-i18n="rxSubHint">
                     Adjust slider below to simulate or prescribe for any field soil test report:
                 </p>
             </div>
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                 <div style="font-size: 14px; font-weight: 700; color: var(--primary);">
-                    Current Target: <span id="rxCurrentPh">5.70</span> pH
+                    <span data-i18n="currentTargetLabel">Current Target:</span> <span id="rxCurrentPh">5.90</span> <span data-i18n="phUnit">pH</span>
                 </div>
-                <button type="button" class="btn-toggle" onclick="speakSoilAdvisory()" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981; padding: 6px 12px; font-size: 13px;" title="Mirror DFPlayer Mini Voice Audio">
+                <button type="button" id="speakBtn" class="preset-chip" onclick="speakSoilAdvisory()" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981; padding: 6px 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;" title="Speak Soil Advisory">
                     <i class="fa-solid fa-volume-high"></i>
-                    <span>Speak Advisory</span>
+                    <span data-i18n="speakAdvisory">Speak Advisory</span>
                 </button>
             </div>
         </div>
@@ -1302,73 +1334,73 @@
         <!-- Interactive Spectrum & Slider -->
         <div class="ph-slider-wrapper">
             <div class="ph-range-labels">
-                <span>3.0 (Severe Acid)</span>
-                <span>5.5 (Acidic)</span>
-                <span>7.0 (Optimal Neutral)</span>
-                <span>8.5 (Alkaline)</span>
-                <span>10.0 (High Sodic)</span>
+                <span data-i18n="phScale1">3.0 (Severe Acid)</span>
+                <span data-i18n="phScale2">5.5 (Acidic)</span>
+                <span data-i18n="phScale3">7.0 (Optimal Neutral)</span>
+                <span data-i18n="phScale4">8.5 (Alkaline)</span>
+                <span data-i18n="phScale5">10.0 (High Sodic)</span>
             </div>
             <div class="ph-spectrum-bar"></div>
-            <input type="range" class="ph-slider" id="phManualSlider" min="3.0" max="10.0" step="0.1" value="5.7" oninput="onManualPhChange(this.value)">
+            <input type="range" class="ph-slider" id="phManualSlider" min="3.0" max="10.0" step="0.1" value="5.9" oninput="onManualPhChange(this.value)">
         </div>
 
-        <!-- Quick Soil pH Presets for Live Exhibition Demonstration -->
+        <!-- Quick Soil pH Presets -->
         <div style="display: flex; gap: 8px; margin-top: 10px; margin-bottom: 6px; flex-wrap: wrap; align-items: center;">
-            <span style="font-size: 12px; font-weight: 600; color: var(--text-muted);"><i class="fa-solid fa-wand-magic-sparkles"></i> Quick Presets:</span>
-            <div class="preset-chip" onclick="setPresetPh(4.5)">🔴 Acidic (pH 4.5 - Lime)</div>
-            <div class="preset-chip" onclick="setPresetPh(5.4)">🟠 HW Live (pH 5.4)</div>
-            <div class="preset-chip" onclick="setPresetPh(6.8)">🟢 Ideal (pH 6.8 - Balanced)</div>
-            <div class="preset-chip" onclick="setPresetPh(8.2)">🟡 Alkaline (pH 8.2 - Gypsum)</div>
-            <div class="preset-chip" onclick="setPresetPh(9.5)">🟣 High Sodic (pH 9.5 - Sulfur)</div>
+            <span style="font-size: 12px; font-weight: 600; color: var(--text-muted);"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="quickPresets">Quick Presets:</span></span>
+            <div class="preset-chip" onclick="setPresetPh(4.5)" data-i18n="rxPreset45">🔴 Acidic (pH 4.5 - Lime)</div>
+            <div class="preset-chip" onclick="setPresetPh(5.4)" data-i18n="rxPreset54">🟠 Moderate Acid (pH 5.4)</div>
+            <div class="preset-chip" onclick="setPresetPh(6.8)" data-i18n="rxPreset68">🟢 Ideal (pH 6.8 - Balanced)</div>
+            <div class="preset-chip" onclick="setPresetPh(8.2)" data-i18n="rxPreset82">🟡 Alkaline (pH 8.2 - Gypsum)</div>
+            <div class="preset-chip" onclick="setPresetPh(9.5)" data-i18n="rxPreset95">🟣 High Sodic (pH 9.5 - Sulfur)</div>
         </div>
 
         <!-- Dynamic Prescription Boxes -->
         <div class="rx-grid">
             <!-- Box 1: Chemical Neutralizer -->
             <div class="rx-box">
-                <h4><i class="fa-solid fa-flask" style="color: #ef4444;"></i> Primary Chemical Remedy</h4>
-                <div class="rx-highlight" id="rxRemedyTitle">Agricultural Lime (CaCO3)</div>
+                <h4><i class="fa-solid fa-flask" style="color: #ef4444;"></i> <span data-i18n="rxBox1Head">Primary Chemical Remedy</span></h4>
+                <div class="rx-highlight" id="rxRemedyTitle">Dolomitic Limestone</div>
                 <div class="rx-desc" id="rxDosageText">
-                    <strong>Recommended Dosage:</strong> 150 – 200 g/m² (approx. 600 - 800 kg per acre).
+                    <strong>Recommended Dosage:</strong> 150 – 200 g/m² (approx. 600 – 800 kg per acre).
                 </div>
             </div>
 
             <!-- Box 2: Organic Remedy -->
             <div class="rx-box">
-                <h4><i class="fa-solid fa-leaf" style="color: #10b981;"></i> Organic & Natural Soil Conditioners</h4>
-                <div class="rx-highlight" id="rxOrganicTitle">Wood Ash & Farmyard Manure</div>
+                <h4><i class="fa-solid fa-leaf" style="color: #10b981;"></i> <span data-i18n="rxBox2Head">Organic & Natural Soil Conditioners</span></h4>
+                <div class="rx-highlight" id="rxOrganicTitle">Compost & Bio-Fertilizers</div>
                 <div class="rx-desc" id="rxOrganicDesc">
-                    Apply hardwood ash @ 100 g/m² combined with well-rotted cow dung manure or vermicompost.
+                    Apply well-decomposed cow dung manure and phosphorus-solubilizing bio-fertilizers.
                 </div>
             </div>
 
             <!-- Box 3: Method of Application -->
             <div class="rx-box">
-                <h4><i class="fa-solid fa-clock-rotate-left" style="color: #0284c7;"></i> Application Method & Timing</h4>
-                <div class="rx-highlight">3 - 4 Weeks Before Sowing</div>
+                <h4><i class="fa-solid fa-clock-rotate-left" style="color: #0284c7;"></i> <span data-i18n="rxBox3Head">Application Method & Timing</span></h4>
+                <div class="rx-highlight" id="rxMethodTitle">3 – 4 Weeks Before Sowing</div>
                 <div class="rx-desc" id="rxMethodDesc">
-                    Broadcast neutralizing agent evenly across dry field. Deep plough (rotavator) to top 15 cm soil depth and irrigate lightly.
+                    Apply during land preparation prior to pre-sowing irrigation.
                 </div>
             </div>
 
             <!-- Box 4: Nutrient Lockout Risk -->
             <div class="rx-box">
-                <h4><i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> Nutrient Availability Warning</h4>
-                <div class="rx-highlight" id="rxLockoutTitle">Phosphorus Lockout Risk</div>
+                <h4><i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> <span data-i18n="rxBox4Head">Nutrient Availability Warning</span></h4>
+                <div class="rx-highlight" id="rxLockoutTitle">Slight Nitrogen Fixation Deficiency</div>
                 <div class="rx-desc" id="rxLockoutDesc">
-                    At this pH level, Phosphorus (P) bonds tightly with Aluminum and Iron, rendering costly DAP/NPK fertilizers unavailable to crops.
+                    Nitrogen-fixing bacteria efficiency in legume nodules is lowered. Suitable for Potato & Rice.
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 3: Next-Day & Future Precision Action Planner ("What to do Tomorrow") -->
+    <!-- SECTION 3: Next-Day & Future Precision Action Planner -->
     <div class="section-header">
         <div class="section-title">
             <i class="fa-solid fa-calendar-day"></i>
-            <span>Tomorrow's Precision Farm Action Planner</span>
+            <span data-i18n="sec3Title">Tomorrow's Precision Farm Action Planner</span>
         </div>
-        <div style="font-size: 13px; color: var(--text-muted);">
+        <div class="section-subtitle" data-i18n="sec3Subtitle">
             Driven by 24h & 48h Hourly Meteorological Model
         </div>
     </div>
@@ -1378,8 +1410,8 @@
         <div class="advisory-card">
             <div>
                 <div class="advisory-header">
-                    <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">FERTILIZER & SPRAY</span>
-                    <span class="advisory-badge badge-optimal" id="sprayBadge">Optimal Window</span>
+                    <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);" data-i18n="advTagSpray">FERTILIZER & SPRAY</span>
+                    <span class="advisory-badge badge-optimal" id="sprayBadge">OPTIMAL WINDOW</span>
                 </div>
                 <div class="advisory-title">
                     <i class="fa-solid fa-spray-can-sparkles" style="color: var(--primary);"></i>
@@ -1395,15 +1427,15 @@
         <div class="advisory-card">
             <div>
                 <div class="advisory-header">
-                    <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">SMART IRRIGATION</span>
-                    <span class="advisory-badge badge-info" id="irrigBadge">Monitoring</span>
+                    <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);" data-i18n="advTagIrrig">SMART IRRIGATION</span>
+                    <span class="advisory-badge badge-info" id="irrigBadge">MONITORING</span>
                 </div>
                 <div class="advisory-title">
                     <i class="fa-solid fa-faucet-drip" style="color: var(--info);"></i>
                     <span id="irrigTitle">Irrigation Coordination</span>
                 </div>
                 <div class="advisory-body" id="irrigBody">
-                    Correlating hardware soil moisture reading with tomorrow's predicted rainfall...
+                    Correlating soil moisture reading with tomorrow's predicted rainfall...
                 </div>
             </div>
         </div>
@@ -1412,8 +1444,8 @@
         <div class="advisory-card">
             <div>
                 <div class="advisory-header">
-                    <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">PEST & DISEASE</span>
-                    <span class="advisory-badge badge-optimal" id="pestBadge">Low Risk</span>
+                    <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);" data-i18n="advTagPest">PEST & DISEASE</span>
+                    <span class="advisory-badge badge-optimal" id="pestBadge">LOW RISK</span>
                 </div>
                 <div class="advisory-title">
                     <i class="fa-solid fa-biohazard" style="color: var(--secondary);"></i>
@@ -1429,8 +1461,8 @@
         <div class="advisory-card">
             <div>
                 <div class="advisory-header">
-                    <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">THERMAL STRESS</span>
-                    <span class="advisory-badge badge-optimal" id="thermalBadge">Comfortable</span>
+                    <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);" data-i18n="advTagThermal">THERMAL STRESS</span>
+                    <span class="advisory-badge badge-optimal" id="thermalBadge">COMFORTABLE</span>
                 </div>
                 <div class="advisory-title">
                     <i class="fa-solid fa-temperature-arrow-up" style="color: var(--primary);"></i>
@@ -1447,9 +1479,9 @@
     <div class="section-header">
         <div class="section-title">
             <i class="fa-solid fa-cloud-sun-rain"></i>
-            <span>Live Agro-Meteorological Overview</span>
+            <span data-i18n="sec4Title">Live Agro-Meteorological Overview</span>
         </div>
-        <div style="font-size: 13px; color: var(--text-muted);" id="weatherSyncTime">
+        <div class="section-subtitle" id="weatherSyncTime">
             Open-Meteo High-Resolution Feed
         </div>
     </div>
@@ -1461,7 +1493,7 @@
                 <span id="displayCity">Kanpur, India</span>
             </h2>
             <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;" id="weatherDesc">
-                Partly Cloudy • Ideal Field Conditions
+                Clear Sky • Ideal Field Conditions
             </div>
 
             <div class="hero-temp-block">
@@ -1471,7 +1503,7 @@
                 </div>
             </div>
             <div style="font-size: 13px; color: var(--text-muted);">
-                Feels like: <strong id="feelsLikeDisplay">29°C</strong> • Rain Chance: <strong id="rainProbDisplay">10%</strong>
+                <span data-i18n="feelsLikeLabel">Feels like:</span> <strong id="feelsLikeDisplay">29°C</strong> • <span data-i18n="rainChanceLabel">Rain Chance:</span> <strong id="rainProbDisplay">10%</strong>
             </div>
         </div>
 
@@ -1479,7 +1511,7 @@
             <div class="hero-metric-tile">
                 <i class="fa-solid fa-droplet"></i>
                 <div>
-                    <div class="title">Air Humidity</div>
+                    <div class="title" data-i18n="airHumidity">Air Humidity</div>
                     <div class="val" id="humidityDisplay">55%</div>
                 </div>
             </div>
@@ -1487,7 +1519,7 @@
             <div class="hero-metric-tile">
                 <i class="fa-solid fa-wind"></i>
                 <div>
-                    <div class="title">Wind Speed</div>
+                    <div class="title" data-i18n="windSpeed">Wind Speed</div>
                     <div class="val" id="windDisplay">11 km/h</div>
                 </div>
             </div>
@@ -1495,7 +1527,7 @@
             <div class="hero-metric-tile">
                 <i class="fa-solid fa-gauge-high"></i>
                 <div>
-                    <div class="title">Evaporation Index</div>
+                    <div class="title" data-i18n="evapIndex">Evaporation Index</div>
                     <div class="val" id="evapDisplay">Moderate</div>
                 </div>
             </div>
@@ -1503,7 +1535,7 @@
             <div class="hero-metric-tile">
                 <i class="fa-solid fa-sun"></i>
                 <div>
-                    <div class="title">UV Index</div>
+                    <div class="title" data-i18n="uvIndex">UV Index</div>
                     <div class="val" id="uvDisplay">6 (Moderate)</div>
                 </div>
             </div>
@@ -1514,21 +1546,21 @@
     <div class="section-header">
         <div class="section-title">
             <i class="fa-solid fa-seedling"></i>
-            <span>Agronomic Crop Suitability Matrix (Weather + Soil pH)</span>
+            <span data-i18n="sec5Title">Agronomic Crop Suitability Matrix (Weather + Soil pH)</span>
         </div>
-        <div style="font-size: 13px; color: var(--text-muted);">
+        <div class="section-subtitle" data-i18n="sec5Subtitle">
             Matches 9 Major Crops against Current Weather & Measured Soil pH
         </div>
     </div>
 
     <!-- Filter Buttons -->
     <div class="crop-filter-chips">
-        <button class="filter-btn active" onclick="filterCrops('all', this)">All Crops</button>
-        <button class="filter-btn" onclick="filterCrops('rabi', this)">Rabi (Winter)</button>
-        <button class="filter-btn" onclick="filterCrops('kharif', this)">Kharif (Monsoon)</button>
-        <button class="filter-btn" onclick="filterCrops('cash', this)">Cash Crops</button>
-        <button class="filter-btn" onclick="filterCrops('oilseed', this)">Oilseeds</button>
-        <button class="filter-btn" onclick="filterCrops('legume', this)">Legumes</button>
+        <button class="filter-btn active" onclick="filterCrops('all', this)" data-i18n="filterAll">All Crops</button>
+        <button class="filter-btn" onclick="filterCrops('rabi', this)" data-i18n="filterRabi">Rabi (Winter)</button>
+        <button class="filter-btn" onclick="filterCrops('kharif', this)" data-i18n="filterKharif">Kharif (Monsoon)</button>
+        <button class="filter-btn" onclick="filterCrops('cash', this)" data-i18n="filterCash">Cash Crops</button>
+        <button class="filter-btn" onclick="filterCrops('oilseed', this)" data-i18n="filterOilseed">Oilseeds</button>
+        <button class="filter-btn" onclick="filterCrops('legume', this)" data-i18n="filterLegume">Legumes</button>
     </div>
 
     <div class="crop-grid" id="cropGrid">
@@ -1541,47 +1573,47 @@
 <div class="modal-overlay" id="iotModal">
     <div class="modal-content">
         <div class="modal-header">
-            <h3><i class="fa-solid fa-microchip" style="color: var(--primary);"></i> IoT Hardware & Telegram Setup</h3>
+            <h3><i class="fa-solid fa-microchip" style="color: var(--primary);"></i> <span data-i18n="modalTitle">IoT Hardware & Telegram Setup</span></h3>
             <button class="modal-close" onclick="closeIotModal()">&times;</button>
         </div>
 
         <form onsubmit="saveIotSettings(event)">
-            <h4 style="font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 12px;">
+            <h4 style="font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 12px;" data-i18n="modalNode1">
                 Node 1: Soil Moisture & Relay Controller
             </h4>
-            
+
             <div class="modal-group">
-                <label>Project Username (userName):</label>
+                <label data-i18n="modalUserLabel">Project Username:</label>
                 <input type="text" id="cfgUsername" value="SoilMoisture" required>
-                <small>Matches the 'userName' configured in your NodeMCU firmware & APK.</small>
+                <small data-i18n="modalUserHint">Matches the username configured in your hardware firmware and mobile app.</small>
             </div>
 
             <div class="modal-group">
-                <label>NodeMCU ESP8266 MAC Address:</label>
+                <label data-i18n="modalMacLabel">Device Hardware MAC Address:</label>
                 <input type="text" id="cfgMacAddress" value="B4:E6:2D:30:77:55" required>
-                <small>Atharv's default ESP8266 MAC: B4:E6:2D:30:77:55</small>
+                <small data-i18n="modalMacHint">Default Controller MAC: B4:E6:2D:30:77:55</small>
             </div>
 
             <div class="modal-group">
-                <label>Cloud Fetch URL:</label>
+                <label data-i18n="modalUrlLabel">Cloud Fetch URL:</label>
                 <input type="text" id="cfgFetchUrl" value="https://www.projectiot.in/token/fetch.php" required>
             </div>
 
             <hr style="border: none; border-top: 1px solid var(--surface-border); margin: 20px 0;">
 
-            <h4 style="font-size: 14px; font-weight: 800; color: #8b5cf6; margin-bottom: 12px;">
-                Node 2: Soil pH Telegram Bot Bridge
+            <h4 style="font-size: 14px; font-weight: 800; color: #8b5cf6; margin-bottom: 12px;" data-i18n="modalNode2">
+                Node 2: Soil pH Bot Bridge
             </h4>
 
             <div class="modal-group">
-                <label>Telegram Bot Token (for Phsep2026 bot):</label>
-                <input type="text" id="cfgBotToken" value="8764275901:AAFbCOGIOqnNyLkqLqdLMTp-vWJTt5bIx7A" placeholder="Telegram Bot Token">
-                <small>The token provided by @BotFather when creating the bot. Used to fetch latest "PH value is X.XX" message.</small>
+                <label data-i18n="modalBotLabel">Bot Access Token:</label>
+                <input type="text" id="cfgBotToken" value="8764275901:AAFbCOGIOqnNyLkqLqdLMTp-vWJTt5bIx7A" placeholder="Bot Token">
+                <small data-i18n="modalBotHint">Used to sync remote soil pH updates when hardware bridge is active.</small>
             </div>
 
             <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;">
-                <button type="button" class="btn-toggle" onclick="closeIotModal()">Cancel</button>
-                <button type="submit" class="btn-primary">Save & Connect</button>
+                <button type="button" class="btn-gps" style="padding: 10px 18px;" onclick="closeIotModal()" data-i18n="modalCancel">Cancel</button>
+                <button type="submit" class="btn-primary" style="padding: 10px 20px;" data-i18n="modalSave">Save Settings</button>
             </div>
         </form>
     </div>
@@ -1589,11 +1621,322 @@
 
 <!-- Core Application Script -->
 <script>
+    // ---------------- Language Dictionary (100% Pure English / 100% Pure Hindi) ----------------
+    let currentLang = localStorage.getItem("app_lang") === "hi" ? "hi" : "en";
+    let lastLabAction = "init"; // 'init' | 'moist' | 'ph'
+
+    const I18N = {
+        en: {
+            pageTitle: "AgriWeather IoT – Smart Farming, Soil pH & Crop Advisory",
+            brandName: "AgriWeather",
+            statusOnline: "Online",
+            langButtonText: "Hindi",
+            langButtonTitle: "Switch to Full Hindi Mode",
+            getApp: "Get App",
+            apkTitle: "Download Android App",
+            themeTitle: "Toggle Dark / Light Mode",
+            settingsTitle: "Hardware Configuration",
+            cityPlaceholder: "Enter farm location (e.g., Kanpur, Punjab, Delhi, California)...",
+            checkWeather: "Check Weather",
+            myLocation: "My Location",
+            myLocationTitle: "Detect current GPS location",
+            quickRegions: "Quick Regions:",
+            cityKanpur: "Kanpur (Project Site)",
+            cityPunjab: "Punjab",
+            cityDelhi: "Delhi",
+            cityBengaluru: "Bengaluru",
+            cityCalifornia: "California",
+            cityLondon: "London",
+            sec1Title: "Soil Moisture & pH Interactive Laboratory",
+            sec1Subtitle: "Direct Manual Input & Real-Time Farm Reaction Simulator",
+            iotLabTitle: "Manual Soil Parameter Lab & Live Display",
+            iotDefaultHint: "Type custom moisture or pH values below, or drag sliders to see immediate crop and relay reactions.",
+            interactiveModeActive: "Interactive Mode Active",
+            enterMoistLabel: "Enter Soil Moisture Level:",
+            enterPhLabel: "Enter Soil pH Value:",
+            phUnit: "pH",
+            quickPresets: "Quick Presets:",
+            moistDryPreset: "🌵 Dry (18% - Pump ON)",
+            moistOptPreset: "🌾 Optimal (50% - Pump OFF)",
+            moistWetPreset: "💧 Wet (85% - Saturated)",
+            topPhAcidPreset: "🔴 Acidic (4.8 - Lime)",
+            topPhBalPreset: "🟢 Balanced (6.5 - Ideal)",
+            topPhAlkPreset: "🟡 Alkaline (8.2 - Gypsum)",
+            tileMoistTitle: "Soil Moisture",
+            moistProbe: "Analog Probe (A0)",
+            moistDryStatus: "Dry (Needs Irrigation)",
+            moistOptStatus: "Optimal Hydration",
+            moistWetStatus: "Saturated / Wet",
+            tilePumpTitle: "Water Pump",
+            pumpAutoNote: "Auto-triggers when Soil < 30%",
+            pumpOnVal: "ON",
+            pumpOffVal: "OFF",
+            pumpOnBadge: "Pump Running",
+            pumpOffBadge: "Relay Inactive",
+            tileLampTitle: "Farm Lamp",
+            lampAutoNote: "LDR Darkness Controlled",
+            lampOnVal: "ON",
+            lampOffVal: "OFF",
+            lampOnBadge: "Lamp Glowing",
+            lampOffBadge: "Daytime Idle",
+            toggleBtn: "Toggle",
+            tilePhTitle: "Soil pH",
+            phEngineLabel: "Agronomic Engine",
+            phAcidBadge: "Acidic Soil",
+            phBalBadge: "Balanced / Neutral",
+            phAlkBadge: "Alkaline Soil",
+            sec2Title: "Soil pH Neutralization & Prescription Center",
+            sec2Subtitle: "Scientific Soil Health & Chemical Amendment Calculator",
+            rxSubHint: "Adjust slider below to simulate or prescribe for any field soil test report:",
+            currentTargetLabel: "Current Target:",
+            speakAdvisory: "Speak Advisory",
+            speakTitle: "Speak Soil Advisory",
+            phScale1: "3.0 (Severe Acid)",
+            phScale2: "5.5 (Acidic)",
+            phScale3: "7.0 (Optimal Neutral)",
+            phScale4: "8.5 (Alkaline)",
+            phScale5: "10.0 (High Sodic)",
+            rxPreset45: "🔴 Acidic (pH 4.5 - Lime)",
+            rxPreset54: "🟠 Moderate Acid (pH 5.4)",
+            rxPreset68: "🟢 Ideal (pH 6.8 - Balanced)",
+            rxPreset82: "🟡 Alkaline (pH 8.2 - Gypsum)",
+            rxPreset95: "🟣 High Sodic (pH 9.5 - Sulfur)",
+            rxBox1Head: "Primary Chemical Remedy",
+            rxBox2Head: "Organic & Natural Soil Conditioners",
+            rxBox3Head: "Application Method & Timing",
+            rxBox4Head: "Nutrient Availability Warning",
+            sec3Title: "Tomorrow's Precision Farm Action Planner",
+            sec3Subtitle: "Driven by 24h & 48h Hourly Meteorological Model",
+            advTagSpray: "FERTILIZER & SPRAY",
+            advTagIrrig: "SMART IRRIGATION",
+            advTagPest: "PEST & DISEASE",
+            advTagThermal: "THERMAL STRESS",
+            sec4Title: "Live Agro-Meteorological Overview",
+            feelsLikeLabel: "Feels like:",
+            rainChanceLabel: "Rain Chance:",
+            airHumidity: "Air Humidity",
+            windSpeed: "Wind Speed",
+            evapIndex: "Evaporation Index",
+            uvIndex: "UV Index",
+            uvModerate: "6 (Moderate)",
+            evapHigh: "High (Fast Dryout)",
+            evapLow: "Low (Slow Drying)",
+            evapMod: "Moderate",
+            sec5Title: "Agronomic Crop Suitability Matrix (Weather + Soil pH)",
+            sec5Subtitle: "Matches 9 Major Crops against Current Weather & Measured Soil pH",
+            filterAll: "All Crops",
+            filterRabi: "Rabi (Winter)",
+            filterKharif: "Kharif (Monsoon)",
+            filterCash: "Cash Crops",
+            filterOilseed: "Oilseeds",
+            filterLegume: "Legumes",
+            modalTitle: "IoT Hardware & Telegram Setup",
+            modalNode1: "Node 1: Soil Moisture & Relay Controller",
+            modalUserLabel: "Project Username:",
+            modalUserHint: "Matches the username configured in your hardware firmware and mobile app.",
+            modalMacLabel: "Device Hardware MAC Address:",
+            modalMacHint: "Default Controller MAC: B4:E6:2D:30:77:55",
+            modalUrlLabel: "Cloud Fetch URL:",
+            modalNode2: "Node 2: Soil pH Bot Bridge",
+            modalBotLabel: "Bot Access Token:",
+            modalBotHint: "Used to sync remote soil pH updates when hardware bridge is active.",
+            modalCancel: "Cancel",
+            modalSave: "Save Settings",
+            settingsSavedMsg: "Hardware & Bot settings saved successfully!",
+            ttsUnsupported: "Text-to-speech is not supported on this browser.",
+            geoUnsupported: "Geolocation is not supported by your browser.",
+            geoDetecting: "Detecting GPS Location...",
+            geoFailed: "Could not access your location. Searching Kanpur...",
+            fetchingCity: "Fetching...",
+            cityNotFound: "Location not found.",
+            liveForecastPrefix: "Live Forecast",
+            openMeteoFeed: "Open-Meteo High-Resolution Feed",
+            tempUnitC: "°C",
+            tempUnitF: "°F",
+            windUnit: "km/h",
+            mmUnit: "mm",
+            cropIdealTemp: "Ideal Temp",
+            cropIdealHum: "Ideal Hum",
+            cropTargetPh: "Target pH",
+            cropHighlyRec: "Highly Recommended",
+            cropRemedyPh: "Remedy Soil pH First",
+            cropClimateSub: "Climate Sub-Optimal",
+            cropNotRec: "Not Recommended",
+            limeWord: "Lime",
+            gypsumWord: "Gypsum"
+        },
+        hi: {
+            pageTitle: "एग्रीवेदर आईओटी – स्मार्ट खेती, मृदा पीएच और फसल सलाह",
+            brandName: "एग्रीवेदर",
+            statusOnline: "ऑनलाइन",
+            langButtonText: "अंग्रेज़ी",
+            langButtonTitle: "पूर्ण अंग्रेज़ी मोड में बदलें",
+            getApp: "ऐप डाउनलोड करें",
+            apkTitle: "एंड्रॉइड ऐप डाउनलोड करें",
+            themeTitle: "डार्क / लाइट मोड बदलें",
+            settingsTitle: "हार्डवेयर सेटिंग्स",
+            cityPlaceholder: "खेत का स्थान दर्ज करें (जैसे कानपुर, पंजाब, दिल्ली, लखनऊ)...",
+            checkWeather: "मौसम देखें",
+            myLocation: "मेरा स्थान",
+            myLocationTitle: "वर्तमान जीपीएस स्थान पता करें",
+            quickRegions: "प्रमुख क्षेत्र:",
+            cityKanpur: "कानपुर (प्रोजेक्ट स्थल)",
+            cityPunjab: "पंजाब",
+            cityDelhi: "दिल्ली",
+            cityBengaluru: "बेंगलुरु",
+            cityCalifornia: "कैलिफ़ोर्निया",
+            cityLondon: "लंदन",
+            sec1Title: "मृदा नमी और पीएच इंटरैक्टिव प्रयोगशाला",
+            sec1Subtitle: "सीधा मैनुअल इनपुट और रीयल-टाइम खेत प्रतिक्रिया सिम्युलेटर",
+            iotLabTitle: "मैनुअल मृदा मापदंड प्रयोगशाला और लाइव डिस्प्ले",
+            iotDefaultHint: "नीचे अपनी नमी या पीएच मान दर्ज करें, या स्लाइडर चलाकर तुरंत फसल और पंप प्रतिक्रिया देखें।",
+            interactiveModeActive: "इंटरैक्टिव मोड सक्रिय",
+            enterMoistLabel: "मृदा नमी स्तर दर्ज करें:",
+            enterPhLabel: "मृदा पीएच मान दर्ज करें:",
+            phUnit: "पीएच",
+            quickPresets: "त्वरित विकल्प:",
+            moistDryPreset: "🌵 सूखी मिट्टी (18% - पंप चालू)",
+            moistOptPreset: "🌾 आदर्श नमी (50% - पंप बंद)",
+            moistWetPreset: "💧 अधिक गीली (85% - संतृप्त)",
+            topPhAcidPreset: "🔴 अम्लीय (4.8 - चूना)",
+            topPhBalPreset: "🟢 संतुलित (6.5 - आदर्श)",
+            topPhAlkPreset: "🟡 क्षारीय (8.2 - जिप्सम)",
+            tileMoistTitle: "मृदा नमी",
+            moistProbe: "एनालॉग सेंसर (ए0)",
+            moistDryStatus: "सूखी (सिंचाई आवश्यक)",
+            moistOptStatus: "उत्तम नमी स्तर",
+            moistWetStatus: "अत्यधिक गीली / जलभराव",
+            tilePumpTitle: "पानी का पंप",
+            pumpAutoNote: "नमी 30% से कम होने पर स्वतः चालू",
+            pumpOnVal: "चालू",
+            pumpOffVal: "बंद",
+            pumpOnBadge: "पंप चल रहा है",
+            pumpOffBadge: "रिले बंद है",
+            tileLampTitle: "खेत प्रकाश (लैंप)",
+            lampAutoNote: "अंधेरा सेंसर द्वारा नियंत्रित",
+            lampOnVal: "चालू",
+            lampOffVal: "बंद",
+            lampOnBadge: "लैंप जल रहा है",
+            lampOffBadge: "दिन का समय (बंद)",
+            toggleBtn: "बदलें",
+            tilePhTitle: "मृदा पीएच",
+            phEngineLabel: "कृषि विश्लेषण इंजन",
+            phAcidBadge: "अम्लीय मिट्टी",
+            phBalBadge: "संतुलित / आदर्श",
+            phAlkBadge: "क्षारीय मिट्टी",
+            sec2Title: "मृदा पीएच सुधार एवं कृषि उपचार केंद्र",
+            sec2Subtitle: "वैज्ञानिक मृदा स्वास्थ्य एवं रासायनिक सुधार कैलकुलेटर",
+            rxSubHint: "किसी भी खेत की मिट्टी जांच रिपोर्ट का उपचार जानने के लिए नीचे स्लाइडर चलाएं:",
+            currentTargetLabel: "वर्तमान लक्ष्य:",
+            speakAdvisory: "सलाह सुनें",
+            speakTitle: "ध्वनि सलाह सुनें",
+            phScale1: "3.0 (अत्यधिक अम्लीय)",
+            phScale2: "5.5 (अम्लीय)",
+            phScale3: "7.0 (आदर्श उदासीन)",
+            phScale4: "8.5 (क्षारीय)",
+            phScale5: "10.0 (अति ऊसर)",
+            rxPreset45: "🔴 अम्लीय (पीएच 4.5 - चूना)",
+            rxPreset54: "🟠 मध्यम अम्लीय (पीएच 5.4)",
+            rxPreset68: "🟢 आदर्श (पीएच 6.8 - संतुलित)",
+            rxPreset82: "🟡 क्षारीय (पीएच 8.2 - जिप्सम)",
+            rxPreset95: "🟣 अति ऊसर (पीएच 9.5 - गंधक)",
+            rxBox1Head: "प्रमुख रासायनिक उपचार",
+            rxBox2Head: "जैविक एवं प्राकृतिक मृदा सुधारक",
+            rxBox3Head: "उपयोग की विधि और सही समय",
+            rxBox4Head: "पोषक तत्व उपलब्धता चेतावनी",
+            sec3Title: "कल के लिए सटीक कृषि कार्य योजना",
+            sec3Subtitle: "24 और 48 घंटे के मौसम पूर्वानुमान मॉडल पर आधारित",
+            advTagSpray: "उर्वरक एवं छिड़काव",
+            advTagIrrig: "स्मार्ट सिंचाई",
+            advTagPest: "कीट एवं रोग सुरक्षा",
+            advTagThermal: "तापमान एवं पाला सुरक्षा",
+            sec4Title: "लाइव कृषि-मौसम विवरण",
+            feelsLikeLabel: "महसूस तापमान:",
+            rainChanceLabel: "वर्षा की संभावना:",
+            airHumidity: "वायु आर्द्रता",
+            windSpeed: "हवा की गति",
+            evapIndex: "वाष्पीकरण सूचकांक",
+            uvIndex: "पराबैंगनी सूचकांक",
+            uvModerate: "6 (मध्यम)",
+            evapHigh: "अधिक (तेज़ सूखना)",
+            evapLow: "कम (धीमा सूखना)",
+            evapMod: "सामान्य",
+            sec5Title: "फसल उपयुक्तता तालिका (मौसम + मृदा पीएच)",
+            sec5Subtitle: "वर्तमान मौसम और मृदा पीएच के आधार पर 9 प्रमुख फसलों का विश्लेषण",
+            filterAll: "सभी फसलें",
+            filterRabi: "रबी (सर्दियाँ)",
+            filterKharif: "खरीफ (मानसून)",
+            filterCash: "नकदी फसलें",
+            filterOilseed: "तिलहन",
+            filterLegume: "दलहन",
+            modalTitle: "आईओटी हार्डवेयर और बॉट सेटअप",
+            modalNode1: "नोड 1: मृदा नमी एवं रिले नियंत्रक",
+            modalUserLabel: "प्रोजेक्ट उपयोगकर्ता नाम:",
+            modalUserHint: "यह आपके हार्डवेयर कोड और मोबाइल ऐप में सेट नाम से मेल खाता है।",
+            modalMacLabel: "डिवाइस मैक पता:",
+            modalMacHint: "डिफ़ॉल्ट नियंत्रक मैक पता: बी4:ई6:2डी:30:77:55",
+            modalUrlLabel: "क्लाउड डेटा लिंक:",
+            modalNode2: "नोड 2: मृदा पीएच बॉट ब्रिज",
+            modalBotLabel: "बॉट एक्सेस टोकन:",
+            modalBotHint: "हार्डवेयर ब्रिज सक्रिय होने पर दूरस्थ मृदा पीएच डेटा प्राप्त करने के लिए उपयोग किया जाता है।",
+            modalCancel: "रद्द करें",
+            modalSave: "सेटिंग्स सहेजें",
+            settingsSavedMsg: "हार्डवेयर और बॉट सेटिंग्स सफलतापूर्वक सहेजी गईं!",
+            ttsUnsupported: "इस ब्राउज़र में ध्वनि सलाह सुविधा समर्थित नहीं है।",
+            geoUnsupported: "आपके ब्राउज़र में लोकेशन सेवा समर्थित नहीं है।",
+            geoDetecting: "जीपीएस स्थान पता लगाया जा रहा है...",
+            geoFailed: "आपका स्थान प्राप्त नहीं हो सका। कानपुर खोजा जा रहा है...",
+            fetchingCity: "खोजा जा रहा है...",
+            cityNotFound: "स्थान नहीं मिला।",
+            liveForecastPrefix: "लाइव पूर्वानुमान",
+            openMeteoFeed: "उच्च-सटीकता मौसम डेटा",
+            tempUnitC: "°से",
+            tempUnitF: "°फ़ा",
+            windUnit: "किमी/घंटा",
+            mmUnit: "मिमी",
+            cropIdealTemp: "आदर्श तापमान",
+            cropIdealHum: "आदर्श नमी",
+            cropTargetPh: "आदर्श पीएच",
+            cropHighlyRec: "अत्यंत उपयुक्त",
+            cropRemedyPh: "पहले मिट्टी का पीएच सुधारें",
+            cropClimateSub: "मौसम अनुकूल नहीं",
+            cropNotRec: "उपयुक्त नहीं",
+            limeWord: "चूना",
+            gypsumWord: "जिप्सम"
+        }
+    };
+
+    const CITY_FALLBACK_HI = {
+        "Kanpur": "कानपुर, भारत",
+        "Punjab": "पंजाब, भारत",
+        "Delhi": "दिल्ली, भारत",
+        "Bengaluru": "बेंगलुरु, भारत",
+        "California": "कैलिफ़ोर्निया, अमेरिका",
+        "London": "लंदन, यूनाइटेड किंगडम"
+    };
+
+    const WMO_WEATHER_MAP = {
+        0: { en: "Clear Sky", hi: "साफ़ आसमान", icon: "fa-sun" },
+        1: { en: "Mainly Clear", hi: "मुख्यतः साफ़", icon: "fa-sun" },
+        2: { en: "Partly Cloudy", hi: "आंशिक बादल", icon: "fa-cloud-sun" },
+        3: { en: "Overcast", hi: "घने बादल", icon: "fa-cloud" },
+        45: { en: "Foggy", hi: "कोहरा", icon: "fa-smog" },
+        48: { en: "Dense Fog", hi: "घना कोहरा", icon: "fa-smog" },
+        51: { en: "Light Drizzle", hi: "हल्की बूंदाबांदी", icon: "fa-cloud-rain" },
+        53: { en: "Moderate Drizzle", hi: "मध्यम बूंदाबांदी", icon: "fa-cloud-rain" },
+        55: { en: "Dense Drizzle", hi: "तेज़ बूंदाबांदी", icon: "fa-cloud-showers-heavy" },
+        61: { en: "Slight Rain", hi: "हल्की बारिश", icon: "fa-cloud-rain" },
+        63: { en: "Moderate Rain", hi: "मध्यम बारिश", icon: "fa-cloud-showers-heavy" },
+        65: { en: "Heavy Rain", hi: "भारी बारिश", icon: "fa-cloud-showers-heavy" },
+        71: { en: "Slight Snowfall", hi: "हल्की बर्फबारी", icon: "fa-snowflake" },
+        80: { en: "Rain Showers", hi: "बारिश की बौछारें", icon: "fa-cloud-showers-heavy" },
+        95: { en: "Thunderstorm", hi: "आंधी और बिजली", icon: "fa-cloud-bolt" }
+    };
+
     // ---------------- State Management ----------------
     let currentCity = "Kanpur";
     let isFahrenheit = false;
     let isDarkMode = false;
-    let telemetryPollInterval = null;
 
     // Telemetry State
     let telemetry = {
@@ -1601,8 +1944,7 @@
         pump: "OFF",
         lamp: "OFF",
         ph: 5.90,
-        lastUpdated: "Just Now",
-        source: "Model Hotspot Node"
+        lastUpdated: "Just Now"
     };
 
     // Weather State
@@ -1611,39 +1953,207 @@
         humidity: 55,
         wind_speed: 11,
         rain_prob: 10,
+        weather_code: 2,
         hourly: null,
-        desc: "Clear Sky"
+        desc: "Partly Cloudy"
     };
 
-    // Crop Agronomic Database with pH and Climate thresholds
+    // Crop Agronomic Database (Strict Bilingual)
     const CROPS = [
-        { id: "wheat", name: "Wheat (गेंहू)", type: "rabi", minT: 10, maxT: 25, minH: 45, minPh: 6.0, maxPh: 7.5, notes: "Cool season winter cereal; requires bright sunshine for grain filling." },
-        { id: "rice", name: "Rice / Paddy (धान)", type: "kharif", minT: 20, maxT: 36, minH: 65, minPh: 5.5, maxPh: 7.0, notes: "High moisture and warm climate needed; tolerates slightly acidic soils." },
-        { id: "maize", name: "Maize (मक्का)", type: "kharif", minT: 18, maxT: 32, minH: 45, minPh: 5.8, maxPh: 7.2, notes: "Needs warm, well-drained fertile loam with neutral pH balance." },
-        { id: "cotton", name: "Cotton (कपास)", type: "cash", minT: 21, maxT: 35, minH: 40, minPh: 6.0, maxPh: 7.8, notes: "Cash fiber crop; tolerates mild alkalinity; needs dry weather during boll opening." },
-        { id: "sugarcane", name: "Sugarcane (गन्ना)", type: "cash", minT: 20, maxT: 35, minH: 60, minPh: 6.0, maxPh: 7.8, notes: "Heavy feeder crop; requires warm humid climate and sustained irrigation." },
-        { id: "pulses", name: "Pulses / Gram (चना / दाल)", type: "legume", minT: 14, maxT: 28, minH: 35, minPh: 6.0, maxPh: 7.5, notes: "Drought-tolerant nitrogen fixer; sensitive to acid soils (pH < 6.0 damages nodules)." },
-        { id: "mustard", name: "Mustard (सरसों)", type: "oilseed", minT: 10, maxT: 25, minH: 40, minPh: 6.0, maxPh: 7.5, notes: "Winter oilseed; thrives under dry cool sunshine; sensitive to heavy fog/frost." },
-        { id: "potato", name: "Potato (आलू)", type: "rabi", minT: 14, maxT: 24, minH: 55, minPh: 5.0, maxPh: 6.5, notes: "Prefers slightly acidic soil (pH 5.2-6.2 prevents potato scab); tuberization halts >24°C." },
-        { id: "soybean", name: "Soybean (सोयाबीन)", type: "legume", minT: 20, maxT: 32, minH: 50, minPh: 6.0, maxPh: 7.0, notes: "Warm season legume; ideal for crop rotation and replenishing soil fertility." }
+        {
+            id: "wheat",
+            name: { en: "Wheat", hi: "गेहूं" },
+            type: "rabi", minT: 10, maxT: 25, minH: 45, minPh: 6.0, maxPh: 7.5,
+            notes: {
+                en: "Cool season winter cereal; requires bright sunshine for grain filling.",
+                hi: "शीतकालीन रबी फसल; दाने भरने के लिए अच्छी धूप की आवश्यकता होती है।"
+            }
+        },
+        {
+            id: "rice",
+            name: { en: "Rice / Paddy", hi: "धान (चावल)" },
+            type: "kharif", minT: 20, maxT: 36, minH: 65, minPh: 5.5, maxPh: 7.0,
+            notes: {
+                en: "High moisture and warm climate needed; tolerates slightly acidic soils.",
+                hi: "अधिक नमी और गर्म मौसम आवश्यक; हल्की अम्लीय मिट्टी में भी उगती है।"
+            }
+        },
+        {
+            id: "maize",
+            name: { en: "Maize", hi: "मक्का" },
+            type: "kharif", minT: 18, maxT: 32, minH: 45, minPh: 5.8, maxPh: 7.2,
+            notes: {
+                en: "Needs warm, well-drained fertile loam with neutral pH balance.",
+                hi: "अच्छे जल निकास वाली उपजाऊ दोमट मिट्टी और संतुलित पीएच की जरूरत होती है।"
+            }
+        },
+        {
+            id: "cotton",
+            name: { en: "Cotton", hi: "कपास" },
+            type: "cash", minT: 21, maxT: 35, minH: 40, minPh: 6.0, maxPh: 7.8,
+            notes: {
+                en: "Cash fiber crop; tolerates mild alkalinity; needs dry weather during boll opening.",
+                hi: "नकदी रेशा फसल; हल्की क्षारीय मिट्टी सहन करती है; टिंडे खुलते समय सूखा मौसम चाहिए।"
+            }
+        },
+        {
+            id: "sugarcane",
+            name: { en: "Sugarcane", hi: "गन्ना" },
+            type: "cash", minT: 20, maxT: 35, minH: 60, minPh: 6.0, maxPh: 7.8,
+            notes: {
+                en: "Heavy feeder crop; requires warm humid climate and sustained irrigation.",
+                hi: "अधिक पोषण वाली फसल; गर्म आर्द्र जलवायु और नियमित सिंचाई आवश्यक है।"
+            }
+        },
+        {
+            id: "pulses",
+            name: { en: "Pulses / Gram", hi: "दलहन / चना" },
+            type: "legume", minT: 14, maxT: 28, minH: 35, minPh: 6.0, maxPh: 7.5,
+            notes: {
+                en: "Drought-tolerant nitrogen fixer; sensitive to acid soils (pH < 6.0 damages nodules).",
+                hi: "कम पानी में उगने वाली फसल; अम्लीय मिट्टी (पीएच 6.0 से कम) से जड़ों की गांठें प्रभावित होती हैं।"
+            }
+        },
+        {
+            id: "mustard",
+            name: { en: "Mustard", hi: "सरसों" },
+            type: "oilseed", minT: 10, maxT: 25, minH: 40, minPh: 6.0, maxPh: 7.5,
+            notes: {
+                en: "Winter oilseed; thrives under dry cool sunshine; sensitive to heavy fog/frost.",
+                hi: "सर्दियों की प्रमुख तिलहन फसल; ठंडी धूप में उत्तम बढ़ती है; अधिक कोहरे और पाले से संवेदनशील।"
+            }
+        },
+        {
+            id: "potato",
+            name: { en: "Potato", hi: "आलू" },
+            type: "rabi", minT: 14, maxT: 24, minH: 55, minPh: 5.0, maxPh: 6.5,
+            notes: {
+                en: "Prefers slightly acidic soil (pH 5.2-6.2 prevents potato scab); tuberization halts >24°C.",
+                hi: "हल्की अम्लीय मिट्टी (पीएच 5.2-6.2) रोग से बचाती है; 24°से से अधिक तापमान पर कंद बनना रुकता है।"
+            }
+        },
+        {
+            id: "soybean",
+            name: { en: "Soybean", hi: "सोयाबीन" },
+            type: "legume", minT: 20, maxT: 32, minH: 50, minPh: 6.0, maxPh: 7.0,
+            notes: {
+                en: "Warm season legume; ideal for crop rotation and replenishing soil fertility.",
+                hi: "खरीफ दलहन फसल; फसल चक्र और मिट्टी की उर्वरता बढ़ाने के लिए उत्तम।"
+            }
+        }
     ];
+
+    function t(key) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function formatTemp(tempC) {
+        if (isFahrenheit) {
+            return Math.round((tempC * 9 / 5) + 32) + t("tempUnitF");
+        }
+        return tempC + t("tempUnitC");
+    }
 
     // ---------------- Initialization ----------------
     window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramLang = urlParams.get('lang');
+        if (paramLang === 'hi' || paramLang === 'en') {
+            currentLang = paramLang;
+            localStorage.setItem("app_lang", currentLang);
+        }
+
         loadSavedSettings();
+        applyLanguage(false);
         searchCity(currentCity);
-        renderPhPrescription(telemetry.ph);
         startTelemetryPolling();
         registerServiceWorker();
     });
 
+    function toggleLanguage() {
+        currentLang = (currentLang === "en") ? "hi" : "en";
+        localStorage.setItem("app_lang", currentLang);
+        applyLanguage(true);
+    }
+
+    function applyLanguage(refetchCity = false) {
+        document.documentElement.lang = currentLang;
+        document.title = t("pageTitle");
+
+        // Update all data-i18n elements
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (key && I18N[currentLang][key] !== undefined) {
+                el.innerText = I18N[currentLang][key];
+            }
+        });
+
+        // Update language toggle button text & title
+        const langBtn = document.getElementById("langToggleBtn");
+        const langTxt = document.getElementById("langToggleText");
+        if (langTxt) langTxt.innerText = t("langButtonText");
+        if (langBtn) langBtn.title = t("langButtonTitle");
+
+        // Update other titles and placeholders
+        const cityInp = document.getElementById("cityInput");
+        if (cityInp) cityInp.placeholder = t("cityPlaceholder");
+        const apkBtn = document.getElementById("apkDownloadBtn");
+        if (apkBtn) apkBtn.title = t("apkTitle");
+        const themeBtn = document.getElementById("themeToggle");
+        if (themeBtn) themeBtn.title = t("themeTitle");
+        const setBtn = document.getElementById("settingsBtn");
+        if (setBtn) setBtn.title = t("settingsTitle");
+        const myLocBtn = document.getElementById("myLocationBtn");
+        if (myLocBtn) myLocBtn.title = t("myLocationTitle");
+        const speakBtn = document.getElementById("speakBtn");
+        if (speakBtn) speakBtn.title = t("speakTitle");
+
+        // Refresh lab subtitle according to last action
+        updateLabBannerText();
+
+        // Re-render all dynamic sections cleanly
+        updateTelemetryUI();
+        renderPhPrescription(telemetry.ph);
+        renderWeatherUI();
+        updateSmartAdvisories();
+        renderCropMatrix();
+
+        if (refetchCity) {
+            searchCity(currentCity);
+        }
+    }
+
+    function updateLabBannerText() {
+        const lastUp = document.getElementById("iotLastUpdated");
+        if (!lastUp) return;
+
+        if (lastLabAction === "moist") {
+            const m = Math.round(telemetry.moisture);
+            const pumpTxt = telemetry.pump === "ON" ? t("pumpOnVal") : t("pumpOffVal");
+            if (currentLang === "hi") {
+                lastUp.innerHTML = `<span style="color:var(--primary); font-weight:700;"><i class="fa-solid fa-sliders"></i> मृदा नमी ${m}% पर सेट की गई (पंप ${pumpTxt})</span>`;
+            } else {
+                lastUp.innerHTML = `<span style="color:var(--primary); font-weight:700;"><i class="fa-solid fa-sliders"></i> Soil Moisture calibrated to ${m}% (Pump ${pumpTxt})</span>`;
+            }
+        } else if (lastLabAction === "ph") {
+            const ph = telemetry.ph.toFixed(2);
+            if (currentLang === "hi") {
+                lastUp.innerHTML = `<span style="color:#8b5cf6; font-weight:700;"><i class="fa-solid fa-sliders"></i> मृदा पीएच ${ph} पर सेट किया गया</span>`;
+            } else {
+                lastUp.innerHTML = `<span style="color:#8b5cf6; font-weight:700;"><i class="fa-solid fa-sliders"></i> Soil pH calibrated to ${ph}</span>`;
+            }
+        } else {
+            lastUp.innerText = t("iotDefaultHint");
+        }
+    }
+
     function loadSavedSettings() {
         const u = localStorage.getItem("cfg_username");
         const m = localStorage.getItem("cfg_mac");
-        const t = localStorage.getItem("cfg_bot_token") || "8764275901:AAFbCOGIOqnNyLkqLqdLMTp-vWJTt5bIx7A";
+        const tkn = localStorage.getItem("cfg_bot_token") || "8764275901:AAFbCOGIOqnNyLkqLqdLMTp-vWJTt5bIx7A";
         if (u) document.getElementById("cfgUsername").value = u;
         if (m) document.getElementById("cfgMacAddress").value = m;
-        if (t) document.getElementById("cfgBotToken").value = t;
+        if (tkn) document.getElementById("cfgBotToken").value = tkn;
     }
 
     function saveIotSettings(e) {
@@ -1651,29 +2161,31 @@
         const u = document.getElementById("cfgUsername").value.trim();
         const m = document.getElementById("cfgMacAddress").value.trim();
         const f = document.getElementById("cfgFetchUrl").value.trim();
-        const t = document.getElementById("cfgBotToken").value.trim();
+        const tkn = document.getElementById("cfgBotToken").value.trim();
 
         localStorage.setItem("cfg_username", u);
         localStorage.setItem("cfg_mac", m);
         localStorage.setItem("cfg_fetch_url", f);
-        localStorage.setItem("cfg_bot_token", t);
+        localStorage.setItem("cfg_bot_token", tkn);
 
         closeIotModal();
-        pollAllTelemetry();
-        alert("IoT Hardware & Telegram settings saved successfully!");
+        startTelemetryPolling();
+        alert(t("settingsSavedMsg"));
     }
 
     function openIotModal() { document.getElementById("iotModal").classList.add("active"); }
     function closeIotModal() { document.getElementById("iotModal").classList.remove("active"); }
 
-    // ---------------- Interactive Soil Parameter Lab & Telemetry Ingestion ----------------
+    // ---------------- Interactive Soil Parameter Lab ----------------
     function startTelemetryPolling() {
-        // Initialize UI with baseline parameters
-        onManualMoistChange(telemetry.moisture);
-        onManualPhChange(telemetry.ph);
+        const prevAction = lastLabAction;
+        onManualMoistChange(telemetry.moisture, false);
+        onManualPhChange(telemetry.ph, false);
+        lastLabAction = prevAction;
+        updateLabBannerText();
     }
 
-    function onManualMoistChange(val) {
+    function onManualMoistChange(val, markAction = true) {
         let m = parseFloat(val);
         if (isNaN(m)) m = 0;
         m = Math.max(0, Math.min(100, m));
@@ -1688,9 +2200,9 @@
         const sld = document.getElementById("moistSlider");
         if (sld && document.activeElement !== sld) sld.value = Math.round(m);
 
-        const lastUp = document.getElementById("iotLastUpdated");
-        if (lastUp) {
-            lastUp.innerHTML = `<span style="color:var(--primary); font-weight:700;"><i class="fa-solid fa-sliders"></i> Soil Moisture calibrated to ${Math.round(m)}% (Pump ${telemetry.pump})</span>`;
+        if (markAction) {
+            lastLabAction = "moist";
+            updateLabBannerText();
         }
 
         updateTelemetryUI();
@@ -1698,7 +2210,7 @@
         renderCropMatrix();
     }
 
-    function onManualPhChange(val) {
+    function onManualPhChange(val, markAction = true) {
         let ph = parseFloat(val);
         if (isNaN(ph)) ph = 7.0;
         ph = Math.max(0, Math.min(14, ph));
@@ -1716,14 +2228,9 @@
         const pDisp = document.getElementById("phValDisplay");
         if (pDisp) pDisp.innerText = ph.toFixed(2);
 
-        const sourceElem = document.getElementById("phSourceText");
-        if (sourceElem) {
-            sourceElem.innerHTML = `<i class="fa-solid fa-flask" style="color:#8b5cf6;"></i> Target: ${ph.toFixed(2)} pH`;
-        }
-
-        const lastUp = document.getElementById("iotLastUpdated");
-        if (lastUp) {
-            lastUp.innerHTML = `<span style="color:#8b5cf6; font-weight:700;"><i class="fa-solid fa-sliders"></i> Soil pH calibrated to ${ph.toFixed(2)}</span>`;
+        if (markAction) {
+            lastLabAction = "ph";
+            updateLabBannerText();
         }
 
         updateTelemetryUI();
@@ -1733,7 +2240,7 @@
     }
 
     function setPresetPh(val) {
-        onManualPhChange(val);
+        onManualPhChange(val, true);
     }
 
     function togglePumpManual() {
@@ -1754,39 +2261,39 @@
         const moistStatus = document.getElementById("moistStatusText");
         const moistBar = document.getElementById("moistBar");
         if (m < 30) {
-            moistStatus.innerText = "Dry (Needs Irrigation)";
+            moistStatus.innerText = t("moistDryStatus");
             moistStatus.style.color = "#ef4444";
             moistBar.style.background = "#ef4444";
         } else if (m <= 75) {
-            moistStatus.innerText = "Optimal Hydration";
+            moistStatus.innerText = t("moistOptStatus");
             moistStatus.style.color = "#10b981";
             moistBar.style.background = "#10b981";
         } else {
-            moistStatus.innerText = "Saturated / Wet";
+            moistStatus.innerText = t("moistWetStatus");
             moistStatus.style.color = "#0284c7";
             moistBar.style.background = "#0284c7";
         }
 
         // Pump
-        document.getElementById("pumpVal").innerText = telemetry.pump;
+        document.getElementById("pumpVal").innerText = (telemetry.pump === "ON") ? t("pumpOnVal") : t("pumpOffVal");
         const pumpBadge = document.getElementById("pumpBadge");
         if (telemetry.pump === "ON") {
             pumpBadge.className = "telemetry-badge badge-on";
-            pumpBadge.innerHTML = '<i class="fa-solid fa-circle-play"></i> Pump Running';
+            pumpBadge.innerHTML = `<i class="fa-solid fa-circle-play"></i> ${t("pumpOnBadge")}`;
         } else {
             pumpBadge.className = "telemetry-badge badge-off";
-            pumpBadge.innerHTML = '<i class="fa-solid fa-power-off"></i> Relay Inactive';
+            pumpBadge.innerHTML = `<i class="fa-solid fa-power-off"></i> ${t("pumpOffBadge")}`;
         }
 
         // Lamp
-        document.getElementById("lampVal").innerText = telemetry.lamp;
+        document.getElementById("lampVal").innerText = (telemetry.lamp === "ON") ? t("lampOnVal") : t("lampOffVal");
         const lampBadge = document.getElementById("lampBadge");
         if (telemetry.lamp === "ON") {
             lampBadge.className = "telemetry-badge badge-lamp-on";
-            lampBadge.innerHTML = '<i class="fa-solid fa-lightbulb"></i> Lamp Glowing';
+            lampBadge.innerHTML = `<i class="fa-solid fa-lightbulb"></i> ${t("lampOnBadge")}`;
         } else {
             lampBadge.className = "telemetry-badge badge-off";
-            lampBadge.innerHTML = '<i class="fa-solid fa-moon"></i> Daytime Idle';
+            lampBadge.innerHTML = `<i class="fa-solid fa-moon"></i> ${t("lampOffBadge")}`;
         }
 
         // pH
@@ -1795,37 +2302,62 @@
         const phBadge = document.getElementById("phBadge");
         if (ph < 6.0) {
             phBadge.style.background = "#fee2e2"; phBadge.style.color = "#dc2626";
-            phBadge.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Acidic Soil';
+            phBadge.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> ${t("phAcidBadge")}`;
         } else if (ph <= 7.5) {
             phBadge.style.background = "#dcfce7"; phBadge.style.color = "#16a34a";
-            phBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Balanced / Neutral';
+            phBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${t("phBalBadge")}`;
         } else {
             phBadge.style.background = "#fef3c7"; phBadge.style.color = "#d97706";
-            phBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Alkaline Soil';
+            phBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${t("phAlkBadge")}`;
+        }
+
+        const sourceElem = document.getElementById("phSourceText");
+        if (sourceElem) {
+            if (currentLang === "hi") {
+                sourceElem.innerHTML = `<i class="fa-solid fa-flask" style="color:#8b5cf6;"></i> लक्ष्य: ${ph.toFixed(2)} पीएच`;
+            } else {
+                sourceElem.innerHTML = `<i class="fa-solid fa-flask" style="color:#8b5cf6;"></i> Target: ${ph.toFixed(2)} pH`;
+            }
         }
     }
 
     function speakSoilAdvisory() {
         if (!('speechSynthesis' in window)) {
-            alert("Text-to-speech is not supported on this browser.");
+            alert(t("ttsUnsupported"));
             return;
         }
         window.speechSynthesis.cancel();
         const ph = telemetry.ph || 6.2;
         let speechText = "";
-        if (ph < 5.0) {
-            speechText = `Attention Farmer: Soil is strongly acidic at pH ${ph.toFixed(1)}. Apply Agricultural Lime at 300 grams per square meter four weeks before sowing. High risk of phosphorus lockout and aluminum toxicity.`;
-        } else if (ph < 6.0) {
-            speechText = `Attention Farmer: Soil is moderately acidic at pH ${ph.toFixed(1)}. Apply Dolomitic Limestone at 150 grams per square meter and incorporate hardwood ash to neutralize acidity.`;
-        } else if (ph <= 7.5) {
-            speechText = `Attention Farmer: Soil is in the optimal balanced range at pH ${ph.toFixed(1)}. No chemical neutralizers needed. Peak nitrogen, phosphorus, and potassium availability for maximum crop yield.`;
-        } else if (ph <= 8.5) {
-            speechText = `Attention Farmer: Soil is moderately alkaline at pH ${ph.toFixed(1)}. Apply Agricultural Gypsum at 200 grams per square meter to displace excess sodium and prevent micronutrient chlorosis.`;
+
+        if (currentLang === "hi") {
+            if (ph < 5.0) {
+                speechText = `किसान भाइयों ध्यान दें: आपकी मिट्टी अत्यधिक अम्लीय है और पीएच मान ${ph.toFixed(1)} है। बुवाई से चार सप्ताह पहले तीन सौ ग्राम प्रति वर्ग मीटर की दर से कृषि चूना मिलाएं। इससे फास्फोरस की कमी और जड़ों को नुकसान से बचाया जा सकेगा।`;
+            } else if (ph < 6.0) {
+                speechText = `किसान भाइयों ध्यान दें: आपकी मिट्टी मध्यम अम्लीय है और पीएच मान ${ph.toFixed(1)} है। अम्लता दूर करने के लिए एक सौ पचास ग्राम प्रति वर्ग मीटर की दर से डोलोमाइट चूना और लकड़ी की राख का उपयोग करें।`;
+            } else if (ph <= 7.5) {
+                speechText = `किसान भाइयों ध्यान दें: आपकी मिट्टी का पीएच मान ${ph.toFixed(1)} है, जो पूरी तरह संतुलित और आदर्श है। किसी रासायनिक सुधार की आवश्यकता नहीं है। फसल को सभी मुख्य पोषक तत्व आसानी से प्राप्त होंगे।`;
+            } else if (ph <= 8.5) {
+                speechText = `किसान भाइयों ध्यान दें: आपकी मिट्टी मध्यम क्षारीय है और पीएच मान ${ph.toFixed(1)} है। मिट्टी से अतिरिक्त सोडियम हटाने के लिए दो सौ ग्राम प्रति वर्ग मीटर की दर से कृषि जिप्सम मिलाएं।`;
+            } else {
+                speechText = `किसान भाइयों ध्यान दें: आपकी मिट्टी अत्यधिक क्षारीय और ऊसर है और पीएच मान ${ph.toFixed(1)} है। गंधक या आयरन पाइराइट का उपयोग करें तथा ढैंचा की हरी खाद के साथ खेत में पानी भरकर निक्षालन करें।`;
+            }
         } else {
-            speechText = `Attention Farmer: Soil is strongly sodic and saline at pH ${ph.toFixed(1)}. Apply elemental sulfur or iron pyrite and perform deep leaching with organic Sesbania green manure.`;
+            if (ph < 5.0) {
+                speechText = `Attention Farmer: Soil is strongly acidic at pH ${ph.toFixed(1)}. Apply Agricultural Lime at 300 grams per square meter four weeks before sowing. High risk of phosphorus lockout and aluminum toxicity.`;
+            } else if (ph < 6.0) {
+                speechText = `Attention Farmer: Soil is moderately acidic at pH ${ph.toFixed(1)}. Apply Dolomitic Limestone at 150 grams per square meter and incorporate hardwood ash to neutralize acidity.`;
+            } else if (ph <= 7.5) {
+                speechText = `Attention Farmer: Soil is in the optimal balanced range at pH ${ph.toFixed(1)}. No chemical neutralizers needed. Peak nitrogen, phosphorus, and potassium availability for maximum crop yield.`;
+            } else if (ph <= 8.5) {
+                speechText = `Attention Farmer: Soil is moderately alkaline at pH ${ph.toFixed(1)}. Apply Agricultural Gypsum at 200 grams per square meter to displace excess sodium and prevent micronutrient chlorosis.`;
+            } else {
+                speechText = `Attention Farmer: Soil is strongly sodic and saline at pH ${ph.toFixed(1)}. Apply elemental sulfur or iron pyrite and perform deep leaching with organic Sesbania green manure.`;
+            }
         }
 
         const utterance = new SpeechSynthesisUtterance(speechText);
+        utterance.lang = (currentLang === "hi") ? "hi-IN" : "en-IN";
         utterance.rate = 0.95;
         utterance.pitch = 1.0;
         window.speechSynthesis.speak(utterance);
@@ -1839,60 +2371,125 @@
         const dosage = document.getElementById("rxDosageText");
         const organic = document.getElementById("rxOrganicTitle");
         const orgDesc = document.getElementById("rxOrganicDesc");
+        const methodTitle = document.getElementById("rxMethodTitle");
         const method = document.getElementById("rxMethodDesc");
         const lockout = document.getElementById("rxLockoutTitle");
         const lockDesc = document.getElementById("rxLockoutDesc");
 
-        if (ph < 5.0) {
-            title.innerText = `Strongly Acidic Soil (pH ${ph.toFixed(2)}) – अत्यधिक अम्लीय`;
-            title.style.color = "#dc2626";
-            remedy.innerText = "Agricultural Limestone (CaCO3) / Slaked Lime";
-            dosage.innerHTML = "<strong>Recommended Dosage:</strong> 300 – 350 g/m² (approx. 1,200 kg per acre).";
-            organic.innerText = "Hardwood Ash & Poultry Manure";
-            orgDesc.innerText = "Apply wood ash @ 150 g/m² with deep vermicompost to lift pH and add potassium.";
-            method.innerText = "Broadcast lime 4 weeks before sowing. Rotavate to 15 cm soil depth and irrigate.";
-            lockout.innerText = "Severe Phosphorus & Magnesium Lockout";
-            lockDesc.innerText = "Aluminum toxicity hazard. Plants will suffer stunted roots and purpling leaves.";
-        } else if (ph < 6.0) {
-            title.innerText = `Moderately Acidic Soil (pH ${ph.toFixed(2)}) – मध्यम अम्लीय`;
-            title.style.color = "#ea580c";
-            remedy.innerText = "Dolomitic Limestone (CaCO3 + MgCO3)";
-            dosage.innerHTML = "<strong>Recommended Dosage:</strong> 150 – 200 g/m² (approx. 600 - 800 kg per acre).";
-            organic.innerText = "Compost & Bio-Fertilizers";
-            orgDesc.innerText = "Apply well-decomposed cow dung manure and PSB (Phosphorus Solubilizing Bacteria).";
-            method.innerText = "Apply during land preparation prior to pre-sowing irrigation.";
-            lockout.innerText = "Slight Nitrogen Fixation Deficiency";
-            lockDesc.innerText = "Rhizobium bacteria efficiency in legume nodules is lowered. Suitable for Potato & Rice.";
-        } else if (ph <= 7.5) {
-            title.innerText = `Optimal & Balanced Soil (pH ${ph.toFixed(2)}) – संतुलित / आदर्श`;
-            title.style.color = "#16a34a";
-            remedy.innerText = "Soil is Ideal – No Chemical Neutralizer Needed";
-            dosage.innerHTML = "<strong>Recommended Dosage:</strong> 0 kg chemical neutralizers.";
-            organic.innerText = "Green Manuring & Mulching";
-            orgDesc.innerText = "Maintain organic carbon with Dhaincha/Sunhemp green manure and crop residue.";
-            method.innerText = "Standard farming practices. Avoid over-applying acidic ammonium fertilizers.";
-            lockout.innerText = "Maximum Nutrient Bioavailability";
-            lockDesc.innerText = "All major N-P-K elements and micronutrients are readily soluble and absorbable.";
-        } else if (ph <= 8.5) {
-            title.innerText = `Moderately Alkaline Soil (pH ${ph.toFixed(2)}) – मध्यम क्षारीय`;
-            title.style.color = "#ca8a04";
-            remedy.innerText = "Agricultural Gypsum (Calcium Sulfate - CaSO4·2H2O)";
-            dosage.innerHTML = "<strong>Recommended Dosage:</strong> 200 – 250 g/m² (approx. 800 - 1,000 kg per acre).";
-            organic.innerText = "Press Mud & Organic FYM";
-            orgDesc.innerText = "Apply sugar mill press mud or farmyard manure to release organic neutralizing acids.";
-            method.innerText = "Broadcast gypsum into moist soil; Calcium displaces harmful sodium on clay particles.";
-            lockout.innerText = "Zinc (Zn) & Iron (Fe) Chlorosis Risk";
-            lockDesc.innerText = "High pH precipitates micronutrients into insoluble forms, causing leaf yellowing.";
+        if (currentLang === "hi") {
+            if (ph < 5.0) {
+                title.innerText = `अत्यधिक अम्लीय मिट्टी (पीएच ${ph.toFixed(2)})`;
+                title.style.color = "#dc2626";
+                remedy.innerText = "कृषि चूना पत्थर या बुझा चूना";
+                dosage.innerHTML = "<strong>अनुशंसित मात्रा:</strong> 300 – 350 ग्राम प्रति वर्ग मीटर (लगभग 1,200 किलोग्राम प्रति एकड़)।";
+                organic.innerText = "लकड़ी की राख और मुर्गी खाद";
+                orgDesc.innerText = "पीएच बढ़ाने और पोटाश देने के लिए 150 ग्राम प्रति वर्ग मीटर लकड़ी की राख के साथ केंचुआ खाद मिलाएं।";
+                if (methodTitle) methodTitle.innerText = "बुवाई से 4 सप्ताह पहले";
+                method.innerText = "बुवाई से 4 सप्ताह पहले खेत में चूना छिड़कें। रोटावेटर से 15 सेंटीमीटर गहरा जोतकर हल्की सिंचाई करें।";
+                lockout.innerText = "गंभीर फास्फोरस और मैग्नीशियम अवरोध";
+                lockDesc.innerText = "एल्यूमीनियम विषाक्तता का खतरा। पौधों की जड़ें कमजोर रह जाती हैं और पत्तियां बैंगनी पड़ने लगती हैं।";
+            } else if (ph < 6.0) {
+                title.innerText = `मध्यम अम्लीय मिट्टी (पीएच ${ph.toFixed(2)})`;
+                title.style.color = "#ea580c";
+                remedy.innerText = "डोलोमाइट चूना (कैल्शियम व मैग्नीशियम कार्बोनेट)";
+                dosage.innerHTML = "<strong>अनुशंसित मात्रा:</strong> 150 – 200 ग्राम प्रति वर्ग मीटर (लगभग 600 – 800 किलोग्राम प्रति एकड़)।";
+                organic.innerText = "गोबर की सड़ी खाद और जैव उर्वरक";
+                orgDesc.innerText = "अच्छी तरह सड़ी हुई गोबर खाद और फास्फोरस घोलक जीवाणु खाद का प्रयोग करें।";
+                if (methodTitle) methodTitle.innerText = "बुवाई से 3 – 4 सप्ताह पहले";
+                method.innerText = "पलेवा (बुवाई पूर्व सिंचाई) से पहले खेत की तैयारी के समय समान रूप से मिट्टी में मिलाएं।";
+                lockout.innerText = "नाइट्रोजन स्थिरीकरण में हल्की कमी";
+                lockDesc.innerText = "दलहनी फसलों की जड़ों में नाइट्रोजन बनाने वाले जीवाणुओं की क्षमता घटती है। आलू और धान के लिए उपयुक्त।";
+            } else if (ph <= 7.5) {
+                title.innerText = `संतुलित और आदर्श मिट्टी (पीएच ${ph.toFixed(2)})`;
+                title.style.color = "#16a34a";
+                remedy.innerText = "मिट्टी आदर्श है – रासायनिक सुधारक की आवश्यकता नहीं";
+                dosage.innerHTML = "<strong>अनुशंसित मात्रा:</strong> 0 किलोग्राम रासायनिक सुधारक।";
+                organic.innerText = "हरी खाद और पलवार (मल्चिंग)";
+                orgDesc.innerText = "मिट्टी में जैविक कार्बन बनाए रखने के लिए ढैंचा या सनई की हरी खाद और फसल अवशेष का उपयोग करें।";
+                if (methodTitle) methodTitle.innerText = "नियमित फसल चक्र";
+                method.innerText = "सामान्य कृषि पद्धति अपनाएं। अत्यधिक अम्लीय अमोनियम उर्वरकों के अनावश्यक उपयोग से बचें।";
+                lockout.innerText = "अधिकतम पोषक तत्व उपलब्धता";
+                lockDesc.innerText = "सभी मुख्य पोषक तत्व (नाइट्रोजन, फास्फोरस, पोटाश) और सूक्ष्म तत्व जड़ों को आसानी से मिलते हैं।";
+            } else if (ph <= 8.5) {
+                title.innerText = `मध्यम क्षारीय मिट्टी (पीएच ${ph.toFixed(2)})`;
+                title.style.color = "#ca8a04";
+                remedy.innerText = "कृषि जिप्सम (कैल्शियम सल्फेट)";
+                dosage.innerHTML = "<strong>अनुशंसित मात्रा:</strong> 200 – 250 ग्राम प्रति वर्ग मीटर (लगभग 800 – 1,000 किलोग्राम प्रति एकड़)।";
+                organic.innerText = "चीनी मिल की मैली (प्रेस मड) और गोबर खाद";
+                orgDesc.innerText = "प्राकृतिक अम्लीय सुधार के लिए चीनी मिल की मैली या सड़ी गोबर खाद मिट्टी में मिलाएं।";
+                if (methodTitle) methodTitle.innerText = "बुवाई से 3 – 4 सप्ताह पहले";
+                method.innerText = "नम मिट्टी में जिप्सम बिखेरकर मिलाएं; कैल्शियम मिट्टी के कणों से हानिकारक सोडियम को बाहर निकालता है।";
+                lockout.innerText = "जिंक और आयरन (लोहा) की कमी का खतरा";
+                lockDesc.innerText = "अधिक पीएच के कारण सूक्ष्म पोषक तत्व घुल नहीं पाते, जिससे नई पत्तियां पीली पड़ने लगती हैं।";
+            } else {
+                title.innerText = `अत्यधिक क्षारीय / ऊसर भूमि (पीएच ${ph.toFixed(2)})`;
+                title.style.color = "#b91c1c";
+                remedy.innerText = "गंधक (सल्फर) या आयरन पाइराइट + गहरी सिंचाई निक्षालन";
+                dosage.innerHTML = "<strong>अनुशंसित मात्रा:</strong> 100 – 150 ग्राम गंधक प्रति वर्ग मीटर (लगभग 400 – 600 किलोग्राम प्रति एकड़)।";
+                organic.innerText = "ढैंचा (सेस्बानिया) की हरी खाद";
+                orgDesc.innerText = "ढैंचा उगाकर फूल आने से पहले मिट्टी में पलट दें और नमक बाहर निकालने के लिए खेत में पानी भरें।";
+                if (methodTitle) methodTitle.innerText = "बुवाई से 4 – 6 सप्ताह पहले";
+                method.innerText = "पिसा हुआ गंधक खेत में मिलाएं; मिट्टी के जीवाणु इसे 4 से 6 सप्ताह में प्राकृतिक अम्ल में बदल देते हैं।";
+                lockout.innerText = "अत्यधिक लवणता और सोडियम विषाक्तता";
+                lockDesc.innerText = "मिट्टी की ऊपरी परत सख्त पपड़ी बन जाती है और जड़ों में पानी सोखने की क्षमता रुक जाती है।";
+            }
         } else {
-            title.innerText = `Strongly Alkaline / Sodic Soil (pH ${ph.toFixed(2)}) – ऊसर / क्षारीय भूमि`;
-            title.style.color = "#b91c1c";
-            remedy.innerText = "Elemental Sulfur or Iron Pyrite (FeS2) + Heavy Leaching";
-            dosage.innerHTML = "<strong>Recommended Dosage:</strong> 100 – 150 g/m² Sulfur (approx. 400 - 600 kg per acre).";
-            organic.innerText = "Sesbania (ढैंचा) Green Manure";
-            orgDesc.innerText = "Grow Sesbania, incorporate before flowering, and flood field for deep saline leaching.";
-            method.innerText = "Apply ground sulfur; soil Thiobacillus bacteria oxidize it to sulfuric acid over 4-6 weeks.";
-            lockout.innerText = "High Salinity & Sodium Toxicity";
-            lockDesc.innerText = "Soil structure collapses into hard crusts. Roots suffer osmotic dehydration.";
+            if (ph < 5.0) {
+                title.innerText = `Strongly Acidic Soil (pH ${ph.toFixed(2)})`;
+                title.style.color = "#dc2626";
+                remedy.innerText = "Agricultural Limestone (CaCO3) / Slaked Lime";
+                dosage.innerHTML = "<strong>Recommended Dosage:</strong> 300 – 350 g/m² (approx. 1,200 kg per acre).";
+                organic.innerText = "Hardwood Ash & Poultry Manure";
+                orgDesc.innerText = "Apply wood ash @ 150 g/m² with deep vermicompost to lift pH and add potassium.";
+                if (methodTitle) methodTitle.innerText = "4 Weeks Before Sowing";
+                method.innerText = "Broadcast lime 4 weeks before sowing. Rotavate to 15 cm soil depth and irrigate.";
+                lockout.innerText = "Severe Phosphorus & Magnesium Lockout";
+                lockDesc.innerText = "Aluminum toxicity hazard. Plants will suffer stunted roots and purpling leaves.";
+            } else if (ph < 6.0) {
+                title.innerText = `Moderately Acidic Soil (pH ${ph.toFixed(2)})`;
+                title.style.color = "#ea580c";
+                remedy.innerText = "Dolomitic Limestone (CaCO3 + MgCO3)";
+                dosage.innerHTML = "<strong>Recommended Dosage:</strong> 150 – 200 g/m² (approx. 600 – 800 kg per acre).";
+                organic.innerText = "Compost & Bio-Fertilizers";
+                orgDesc.innerText = "Apply well-decomposed cow dung manure and PSB (Phosphorus Solubilizing Bacteria).";
+                if (methodTitle) methodTitle.innerText = "3 – 4 Weeks Before Sowing";
+                method.innerText = "Apply during land preparation prior to pre-sowing irrigation.";
+                lockout.innerText = "Slight Nitrogen Fixation Deficiency";
+                lockDesc.innerText = "Rhizobium bacteria efficiency in legume nodules is lowered. Suitable for Potato & Rice.";
+            } else if (ph <= 7.5) {
+                title.innerText = `Optimal & Balanced Soil (pH ${ph.toFixed(2)})`;
+                title.style.color = "#16a34a";
+                remedy.innerText = "Soil is Ideal – No Chemical Neutralizer Needed";
+                dosage.innerHTML = "<strong>Recommended Dosage:</strong> 0 kg chemical neutralizers.";
+                organic.innerText = "Green Manuring & Mulching";
+                orgDesc.innerText = "Maintain organic carbon with Sesbania or Sunhemp green manure and crop residue.";
+                if (methodTitle) methodTitle.innerText = "Routine Crop Cycle";
+                method.innerText = "Standard farming practices. Avoid over-applying acidic ammonium fertilizers.";
+                lockout.innerText = "Maximum Nutrient Bioavailability";
+                lockDesc.innerText = "All major N-P-K elements and micronutrients are readily soluble and absorbable.";
+            } else if (ph <= 8.5) {
+                title.innerText = `Moderately Alkaline Soil (pH ${ph.toFixed(2)})`;
+                title.style.color = "#ca8a04";
+                remedy.innerText = "Agricultural Gypsum (Calcium Sulfate - CaSO4·2H2O)";
+                dosage.innerHTML = "<strong>Recommended Dosage:</strong> 200 – 250 g/m² (approx. 800 – 1,000 kg per acre).";
+                organic.innerText = "Press Mud & Organic FYM";
+                orgDesc.innerText = "Apply sugar mill press mud or farmyard manure to release organic neutralizing acids.";
+                if (methodTitle) methodTitle.innerText = "3 – 4 Weeks Before Sowing";
+                method.innerText = "Broadcast gypsum into moist soil; Calcium displaces harmful sodium on clay particles.";
+                lockout.innerText = "Zinc (Zn) & Iron (Fe) Chlorosis Risk";
+                lockDesc.innerText = "High pH precipitates micronutrients into insoluble forms, causing leaf yellowing.";
+            } else {
+                title.innerText = `Strongly Alkaline / Sodic Soil (pH ${ph.toFixed(2)})`;
+                title.style.color = "#b91c1c";
+                remedy.innerText = "Elemental Sulfur or Iron Pyrite (FeS2) + Heavy Leaching";
+                dosage.innerHTML = "<strong>Recommended Dosage:</strong> 100 – 150 g/m² Sulfur (approx. 400 – 600 kg per acre).";
+                organic.innerText = "Sesbania Green Manure";
+                orgDesc.innerText = "Grow Sesbania, incorporate before flowering, and flood field for deep saline leaching.";
+                if (methodTitle) methodTitle.innerText = "4 – 6 Weeks Before Sowing";
+                method.innerText = "Apply ground sulfur; soil Thiobacillus bacteria oxidize it to sulfuric acid over 4-6 weeks.";
+                lockout.innerText = "High Salinity & Sodium Toxicity";
+                lockDesc.innerText = "Soil structure collapses into hard crusts. Roots suffer osmotic dehydration.";
+            }
         }
     }
 
@@ -1905,20 +2502,26 @@
 
     async function searchCity(city) {
         currentCity = city;
-        document.getElementById("displayCity").innerText = city + " (Fetching...)";
+        document.getElementById("displayCity").innerText = `${city} (${t("fetchingCity")})`;
 
         try {
-            // Geocoding
-            const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`);
+            // Geocoding with active language
+            const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=${currentLang}&format=json`);
             const geoData = await geoRes.json();
             if (!geoData.results || geoData.results.length === 0) {
-                alert(`Location "${city}" not found.`);
+                if (currentLang === "hi" && CITY_FALLBACK_HI[city]) {
+                    document.getElementById("displayCity").innerText = CITY_FALLBACK_HI[city];
+                } else {
+                    alert(`${city}: ${t("cityNotFound")}`);
+                    document.getElementById("displayCity").innerText = city;
+                }
                 return;
             }
             const loc = geoData.results[0];
             const lat = loc.latitude;
             const lon = loc.longitude;
-            document.getElementById("displayCity").innerText = `${loc.name}, ${loc.country || ""}`;
+            const countryTxt = loc.country || "";
+            document.getElementById("displayCity").innerText = countryTxt ? `${loc.name}, ${countryTxt}` : loc.name;
 
             // Weather & Hourly Forecast
             const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m&timezone=auto`;
@@ -1928,6 +2531,7 @@
             weatherData.temp_c = Math.round(wData.current.temperature_2m);
             weatherData.humidity = Math.round(wData.current.relative_humidity_2m);
             weatherData.wind_speed = Math.round(wData.current.wind_speed_10m);
+            weatherData.weather_code = wData.current.weather_code ?? 2;
             weatherData.hourly = wData.hourly;
 
             // Extract rain probability for next 12h
@@ -1940,58 +2544,85 @@
             renderCropMatrix();
         } catch (err) {
             console.error("Weather fetch error:", err);
-            document.getElementById("displayCity").innerText = city;
+            if (currentLang === "hi" && CITY_FALLBACK_HI[city]) {
+                document.getElementById("displayCity").innerText = CITY_FALLBACK_HI[city];
+            } else {
+                document.getElementById("displayCity").innerText = city;
+            }
         }
     }
 
     function fetchByCurrentLocation() {
         if (!navigator.geolocation) {
-            alert("Geolocation is not supported by your browser.");
+            alert(t("geoUnsupported"));
             return;
         }
-        document.getElementById("displayCity").innerText = "Detecting GPS Location...";
+        document.getElementById("displayCity").innerText = t("geoDetecting");
         navigator.geolocation.getCurrentPosition(async (pos) => {
             const lat = pos.coords.latitude;
             const lon = pos.coords.longitude;
             try {
-                const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${lat.toFixed(2)},${lon.toFixed(2)}&count=1&language=en&format=json`);
                 searchCity(`${lat.toFixed(2)}, ${lon.toFixed(2)}`);
             } catch (e) {
                 searchCity("Kanpur");
             }
         }, () => {
-            alert("Could not access your location. Searching Kanpur...");
+            alert(t("geoFailed"));
             searchCity("Kanpur");
         });
     }
 
     function renderWeatherUI() {
-        const displayTemp = isFahrenheit ? Math.round((weatherData.temp_c * 9/5) + 32) + "°F" : weatherData.temp_c + "°C";
-        const feelsLike = isFahrenheit ? Math.round(((weatherData.temp_c + 1) * 9/5) + 32) + "°F" : (weatherData.temp_c + 1) + "°C";
+        const displayTemp = formatTemp(weatherData.temp_c);
+        const feelsLike = formatTemp(weatherData.temp_c + 1);
 
         document.getElementById("tempDisplay").innerText = displayTemp;
         document.getElementById("feelsLikeDisplay").innerText = feelsLike;
         document.getElementById("humidityDisplay").innerText = weatherData.humidity + "%";
-        document.getElementById("windDisplay").innerText = weatherData.wind_speed + " km/h";
+        document.getElementById("windDisplay").innerText = `${weatherData.wind_speed} ${t("windUnit")}`;
         document.getElementById("rainProbDisplay").innerText = weatherData.rain_prob + "%";
 
+        // Weather condition & icon
+        const wInfo = WMO_WEATHER_MAP[weatherData.weather_code] || WMO_WEATHER_MAP[2];
+        const descEl = document.getElementById("weatherDesc");
+        if (descEl) {
+            descEl.innerText = currentLang === "hi"
+                ? `${wInfo.hi} • खेत कार्य के लिए स्थिति`
+                : `${wInfo.en} • Field Conditions`;
+        }
+        const iconEl = document.getElementById("weatherIcon");
+        if (iconEl) {
+            iconEl.innerHTML = `<i class="fa-solid ${wInfo.icon}"></i>`;
+        }
+
         // Evaporation index
-        const evap = (weatherData.temp_c > 32 && weatherData.humidity < 40) ? "High (Fast Dryout)" : (weatherData.humidity > 70 ? "Low (Slow Drying)" : "Moderate");
+        let evap = t("evapMod");
+        if (weatherData.temp_c > 32 && weatherData.humidity < 40) {
+            evap = t("evapHigh");
+        } else if (weatherData.humidity > 70) {
+            evap = t("evapLow");
+        }
         document.getElementById("evapDisplay").innerText = evap;
-        document.getElementById("weatherSyncTime").innerText = "Live Forecast • " + new Date().toLocaleTimeString();
+
+        const uvEl = document.getElementById("uvDisplay");
+        if (uvEl) uvEl.innerText = t("uvModerate");
+
+        // Sync time without English AM/PM in Hindi mode
+        const timeStr = (currentLang === "hi")
+            ? new Date().toLocaleTimeString("hi-IN", { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" })
+            : new Date().toLocaleTimeString("en-US");
+        document.getElementById("weatherSyncTime").innerText = `${t("liveForecastPrefix")} • ${timeStr}`;
     }
 
     // ---------------- Precision Next-Day Farming Advisories ----------------
     function updateSmartAdvisories() {
-        if (!weatherData.hourly) return;
+        const next24RainProbs = (weatherData.hourly && weatherData.hourly.precipitation_probability) ? weatherData.hourly.precipitation_probability.slice(0, 24) : [];
+        const next24Rains = (weatherData.hourly && weatherData.hourly.precipitation) ? weatherData.hourly.precipitation.slice(0, 24) : [];
+        const next24Winds = (weatherData.hourly && weatherData.hourly.wind_speed_10m) ? weatherData.hourly.wind_speed_10m.slice(0, 24) : [];
 
-        const next24RainProbs = weatherData.hourly.precipitation_probability ? weatherData.hourly.precipitation_probability.slice(0, 24) : [];
-        const next24Rains = weatherData.hourly.precipitation ? weatherData.hourly.precipitation.slice(0, 24) : [];
-        const next24Winds = weatherData.hourly.wind_speed_10m ? weatherData.hourly.wind_speed_10m.slice(0, 24) : [];
-
-        const maxRainProb = next24RainProbs.length ? Math.max(...next24RainProbs) : 10;
+        const maxRainProb = next24RainProbs.length ? Math.max(...next24RainProbs) : weatherData.rain_prob;
         const totalRain = next24Rains.length ? next24Rains.reduce((a, b) => a + b, 0) : 0;
-        const maxWind = next24Winds.length ? Math.max(...next24Winds) : 10;
+        const maxWind = next24Winds.length ? Math.max(...next24Winds) : weatherData.wind_speed;
 
         // 1. Fertilizer Spraying Advisory
         const sprayBadge = document.getElementById("sprayBadge");
@@ -2000,48 +2631,91 @@
 
         if (maxRainProb > 40 || totalRain > 2.0) {
             sprayBadge.className = "advisory-badge badge-delay";
-            sprayBadge.innerText = "DELAY SPRAYING";
-            sprayTitle.innerText = "Do Not Spray Fertilizer Tomorrow";
-            sprayBody.innerText = `Rain likelihood is ${maxRainProb}% (${totalRain.toFixed(1)} mm predicted). Rain will wash away costly urea and foliar spray into runoff.`;
+            if (currentLang === "hi") {
+                sprayBadge.innerText = "छिड़काव टालें";
+                sprayTitle.innerText = "कल उर्वरक या दवा का छिड़काव न करें";
+                sprayBody.innerText = `वर्षा की संभावना ${maxRainProb}% (${totalRain.toFixed(1)} मिमी अनुमानित) है। बारिश से महंगी खाद और छिड़काव बह जाएगा।`;
+            } else {
+                sprayBadge.innerText = "DELAY SPRAYING";
+                sprayTitle.innerText = "Do Not Spray Fertilizer Tomorrow";
+                sprayBody.innerText = `Rain likelihood is ${maxRainProb}% (${totalRain.toFixed(1)} mm predicted). Rain will wash away costly urea and foliar spray into runoff.`;
+            }
         } else if (maxWind > 18) {
             sprayBadge.className = "advisory-badge badge-caution";
-            sprayBadge.innerText = "WIND CAUTION";
-            sprayTitle.innerText = "High Wind Drift Alert";
-            sprayBody.innerText = `Wind gusts will reach ${maxWind.toFixed(1)} km/h tomorrow. Chemical drift will miss target crop foliage and blow onto neighboring land.`;
+            if (currentLang === "hi") {
+                sprayBadge.innerText = "तेज़ हवा चेतावनी";
+                sprayTitle.innerText = "तेज़ हवा से छिड़काव भटकने का खतरा";
+                sprayBody.innerText = `कल हवा की गति ${maxWind.toFixed(1)} किमी/घंटा तक पहुंच सकती है। तेज़ हवा में दवा फसल पर ठीक से नहीं पड़ेगी।`;
+            } else {
+                sprayBadge.innerText = "WIND CAUTION";
+                sprayTitle.innerText = "High Wind Drift Alert";
+                sprayBody.innerText = `Wind gusts will reach ${maxWind.toFixed(1)} km/h tomorrow. Chemical drift will miss target crop foliage and blow onto neighboring land.`;
+            }
         } else {
             sprayBadge.className = "advisory-badge badge-optimal";
-            sprayBadge.innerText = "OPTIMAL WINDOW";
-            sprayTitle.innerText = "Ideal for Fertilizer & Pesticide Spray";
-            sprayBody.innerText = "Clear conditions and calm breeze (<15 km/h) forecasted. Best application hours: 7:00 AM – 10:00 AM.";
+            if (currentLang === "hi") {
+                sprayBadge.innerText = "उत्तम समय";
+                sprayTitle.innerText = "उर्वरक और कीटनाशक छिड़काव के लिए आदर्श";
+                sprayBody.innerText = "मौसम साफ़ है और हवा शांत (15 किमी/घंटा से कम) रहने का अनुमान है। छिड़काव का उत्तम समय: सुबह 7:00 से 10:00 बजे।";
+            } else {
+                sprayBadge.innerText = "OPTIMAL WINDOW";
+                sprayTitle.innerText = "Ideal for Fertilizer & Pesticide Spray";
+                sprayBody.innerText = "Clear conditions and calm breeze (<15 km/h) forecasted. Best application hours: 7:00 AM – 10:00 AM.";
+            }
         }
 
-        // 2. Smart Irrigation Coordination with Hardware Soil Sensor
+        // 2. Smart Irrigation Coordination with Soil Moisture
         const irrigBadge = document.getElementById("irrigBadge");
         const irrigTitle = document.getElementById("irrigTitle");
         const irrigBody = document.getElementById("irrigBody");
+        const mRound = Math.round(telemetry.moisture);
 
         if (telemetry.moisture < 30) {
             if (totalRain > 8.0) {
                 irrigBadge.className = "advisory-badge badge-info";
-                irrigBadge.innerText = "HOLD PUMP";
-                irrigTitle.innerText = "Hold Irrigation – Rain Incoming";
-                irrigBody.innerText = `Soil is dry (${telemetry.moisture}%), but ${totalRain.toFixed(1)} mm of rain is predicted tomorrow. Conserve electricity and prevent waterlogging.`;
+                if (currentLang === "hi") {
+                    irrigBadge.innerText = "पंप रोकें";
+                    irrigTitle.innerText = "सिंचाई रोकें – बारिश आने वाली है";
+                    irrigBody.innerText = `मिट्टी सूखी (${mRound}%) है, लेकिन कल ${totalRain.toFixed(1)} मिमी वर्षा का अनुमान है। बिजली बचाएं और जलभराव से बचें।`;
+                } else {
+                    irrigBadge.innerText = "HOLD PUMP";
+                    irrigTitle.innerText = "Hold Irrigation – Rain Incoming";
+                    irrigBody.innerText = `Soil is dry (${mRound}%), but ${totalRain.toFixed(1)} mm of rain is predicted tomorrow. Conserve electricity and prevent waterlogging.`;
+                }
             } else {
                 irrigBadge.className = "advisory-badge badge-caution";
-                irrigBadge.innerText = "IRRIGATE NOW";
-                irrigTitle.innerText = "Run Irrigation Water Pump";
-                irrigBody.innerText = `Soil moisture is low (${telemetry.moisture}%) and no natural rainfall expected. Switch ON pump to avoid vegetative wilting.`;
+                if (currentLang === "hi") {
+                    irrigBadge.innerText = "तुरंत सिंचाई करें";
+                    irrigTitle.innerText = "सिंचाई का पानी पंप चालू करें";
+                    irrigBody.innerText = `मृदा नमी बहुत कम (${mRound}%) है और बारिश की संभावना नहीं है। फसल मुरझाने से बचाने के लिए पंप चालू करें।`;
+                } else {
+                    irrigBadge.innerText = "IRRIGATE NOW";
+                    irrigTitle.innerText = "Run Irrigation Water Pump";
+                    irrigBody.innerText = `Soil moisture is low (${mRound}%) and no natural rainfall expected. Switch ON pump to avoid vegetative wilting.`;
+                }
             }
         } else if (telemetry.moisture > 75) {
             irrigBadge.className = "advisory-badge badge-info";
-            irrigBadge.innerText = "SATURATED";
-            irrigTitle.innerText = "Soil Saturated – Check Drainage";
-            irrigBody.innerText = `Soil moisture is at ${telemetry.moisture}%. Keep field drainage channels clear to prevent root hypoxia.`;
+            if (currentLang === "hi") {
+                irrigBadge.innerText = "अतिरिक्त नमी";
+                irrigTitle.innerText = "मिट्टी संतृप्त – जल निकासी जांचें";
+                irrigBody.innerText = `मृदा नमी ${mRound}% पर है। जड़ों को सड़ने से बचाने के लिए खेत की जल निकासी नालियाँ साफ़ रखें।`;
+            } else {
+                irrigBadge.innerText = "SATURATED";
+                irrigTitle.innerText = "Soil Saturated – Check Drainage";
+                irrigBody.innerText = `Soil moisture is at ${mRound}%. Keep field drainage channels clear to prevent root hypoxia.`;
+            }
         } else {
             irrigBadge.className = "advisory-badge badge-optimal";
-            irrigBadge.innerText = "BALANCED";
-            irrigTitle.innerText = "Soil Moisture Optimal";
-            irrigBody.innerText = `Current moisture (${telemetry.moisture}%) is well within root-zone comfort. No additional pumping required tomorrow.`;
+            if (currentLang === "hi") {
+                irrigBadge.innerText = "संतुलित";
+                irrigTitle.innerText = "मृदा नमी बिल्कुल उत्तम है";
+                irrigBody.innerText = `वर्तमान नमी (${mRound}%) जड़ों के लिए बिल्कुल सही स्तर पर है। कल अतिरिक्त सिंचाई की आवश्यकता नहीं है।`;
+            } else {
+                irrigBadge.innerText = "BALANCED";
+                irrigTitle.innerText = "Soil Moisture Optimal";
+                irrigBody.innerText = `Current moisture (${mRound}%) is well within root-zone comfort. No additional pumping required tomorrow.`;
+            }
         }
 
         // 3. Pest & Fungal Risk
@@ -2051,14 +2725,26 @@
 
         if (weatherData.humidity > 80 && weatherData.temp_c > 18) {
             pestBadge.className = "advisory-badge badge-delay";
-            pestBadge.innerText = "HIGH RISK";
-            pestTitle.innerText = "High Fungal Blight Risk";
-            pestBody.innerText = "High atmospheric humidity (>80%) creates favorable conditions for fungal spores. Inspect undersides of leaves and consider preventive bio-fungicide.";
+            if (currentLang === "hi") {
+                pestBadge.innerText = "उच्च जोखिम";
+                pestTitle.innerText = "फफूंद झुलसा रोग का उच्च खतरा";
+                pestBody.innerText = "वातावरण में अधिक नमी (80% से ऊपर) फफूंद रोगों को बढ़ावा देती है। पत्तियों के निचले हिस्से की जांच करें और जैविक फफूंदनाशी का उपयोग करें।";
+            } else {
+                pestBadge.innerText = "HIGH RISK";
+                pestTitle.innerText = "High Fungal Blight Risk";
+                pestBody.innerText = "High atmospheric humidity (>80%) creates favorable conditions for fungal spores. Inspect undersides of leaves and consider preventive bio-fungicide.";
+            }
         } else {
             pestBadge.className = "advisory-badge badge-optimal";
-            pestBadge.innerText = "LOW RISK";
-            pestTitle.innerText = "Low Fungal Spore Threat";
-            pestBody.innerText = "Dry and moderate humidity levels inhibit rapid fungal spore germination.";
+            if (currentLang === "hi") {
+                pestBadge.innerText = "कम जोखिम";
+                pestTitle.innerText = "फफूंद रोग का खतरा कम है";
+                pestBody.innerText = "नियंत्रित आर्द्रता स्तर फफूंद और रतुआ रोग के फैलाव को रोकता है। फसल सुरक्षित है।";
+            } else {
+                pestBadge.innerText = "LOW RISK";
+                pestTitle.innerText = "Low Fungal Spore Threat";
+                pestBody.innerText = "Dry and moderate humidity levels inhibit rapid fungal spore germination.";
+            }
         }
 
         // 4. Thermal Stress
@@ -2068,19 +2754,37 @@
 
         if (weatherData.temp_c >= 40) {
             thermalBadge.className = "advisory-badge badge-delay";
-            thermalBadge.innerText = "HEATWAVE";
-            thermalTitle.innerText = "Severe Heat Stress Alert";
-            thermalBody.innerText = "Daytime heat exceeds 40°C. Irrigate early in the morning to prevent severe plant transpiration shock.";
+            if (currentLang === "hi") {
+                thermalBadge.innerText = "लू चेतावनी";
+                thermalTitle.innerText = "भीषण गर्मी और लू का खतरा";
+                thermalBody.innerText = "दिन का तापमान 40°से से अधिक है। पौधों को झुलसने से बचाने के लिए सुबह जल्दी हल्की सिंचाई करें।";
+            } else {
+                thermalBadge.innerText = "HEATWAVE";
+                thermalTitle.innerText = "Severe Heat Stress Alert";
+                thermalBody.innerText = "Daytime heat exceeds 40°C. Irrigate early in the morning to prevent severe plant transpiration shock.";
+            }
         } else if (weatherData.temp_c <= 4) {
             thermalBadge.className = "advisory-badge badge-delay";
-            thermalBadge.innerText = "FROST ALERT";
-            thermalTitle.innerText = "Ground Frost Hazard";
-            thermalBody.innerText = "Night temperatures dropping near freezing. Give light evening irrigation or field smoke to protect tender seedlings.";
+            if (currentLang === "hi") {
+                thermalBadge.innerText = "पाला चेतावनी";
+                thermalTitle.innerText = "पाला और ठंड पड़ने का खतरा";
+                thermalBody.innerText = "रात का तापमान शून्य के करीब जा रहा है। कोमल पौधों को बचाने के लिए शाम को हल्की सिंचाई करें।";
+            } else {
+                thermalBadge.innerText = "FROST ALERT";
+                thermalTitle.innerText = "Ground Frost Hazard";
+                thermalBody.innerText = "Night temperatures dropping near freezing. Give light evening irrigation or field smoke to protect tender seedlings.";
+            }
         } else {
             thermalBadge.className = "advisory-badge badge-optimal";
-            thermalBadge.innerText = "COMFORTABLE";
-            thermalTitle.innerText = "Temperatures Within Range";
-            thermalBody.innerText = "Ambient temperatures are safe for vegetative growth and flowering.";
+            if (currentLang === "hi") {
+                thermalBadge.innerText = "आरामदायक";
+                thermalTitle.innerText = "तापमान पूरी तरह सुरक्षित सीमा में है";
+                thermalBody.innerText = "वर्तमान तापमान फसलों के वानस्पतिक विकास और फूल आने के लिए अनुकूल है।";
+            } else {
+                thermalBadge.innerText = "COMFORTABLE";
+                thermalTitle.innerText = "Temperatures Within Range";
+                thermalBody.innerText = "Ambient temperatures are safe for vegetative growth and flowering.";
+            }
         }
     }
 
@@ -2101,6 +2805,7 @@
         const temp = weatherData.temp_c;
         const hum = weatherData.humidity;
         const ph = telemetry.ph;
+        const tempUnit = t("tempUnitC");
 
         const filtered = activeCropFilter === "all" ? CROPS : CROPS.filter(c => c.type === activeCropFilter);
 
@@ -2108,22 +2813,42 @@
             const climateOk = (temp >= crop.minT && temp <= crop.maxT) && (hum >= crop.minH);
             const phOk = (ph >= crop.minPh && ph <= crop.maxPh);
 
-            let statusText = "Highly Recommended";
+            let statusText = t("cropHighlyRec");
             let badgeClass = "badge-optimal";
-            let reasonText = `Both climate (${temp}°C, ${hum}%) and soil pH (${ph.toFixed(1)}) are in optimal range.`;
+            let reasonText = "";
 
-            if (climateOk && !phOk) {
-                statusText = "Remedy Soil pH First";
-                badgeClass = "badge-caution";
-                reasonText = `Climate is ideal, but soil pH (${ph.toFixed(1)}) is outside tolerance (${crop.minPh} - ${crop.maxPh}). Apply ${ph < crop.minPh ? 'Lime' : 'Gypsum'} before planting.`;
-            } else if (!climateOk && phOk) {
-                statusText = "Climate Sub-Optimal";
-                badgeClass = "badge-delay";
-                reasonText = `Soil pH is suitable, but current weather (${temp}°C, ${hum}%) is out of optimal band (${crop.minT}-${crop.maxT}°C).`;
-            } else if (!climateOk && !phOk) {
-                statusText = "Not Recommended";
-                badgeClass = "badge-delay";
-                reasonText = `Neither climate nor soil pH is currently suitable for this crop.`;
+            if (currentLang === "hi") {
+                reasonText = `मौसम (${formatTemp(temp)}, ${hum}%) और मिट्टी का पीएच (${ph.toFixed(1)}) दोनों इस फसल के लिए उत्तम हैं।`;
+                if (climateOk && !phOk) {
+                    statusText = t("cropRemedyPh");
+                    badgeClass = "badge-caution";
+                    const remedyWord = ph < crop.minPh ? t("limeWord") : t("gypsumWord");
+                    reasonText = `मौसम अनुकूल है, लेकिन मिट्टी का पीएच (${ph.toFixed(1)}) सही सीमा (${crop.minPh} - ${crop.maxPh}) से बाहर है। बुवाई से पहले ${remedyWord} डालें।`;
+                } else if (!climateOk && phOk) {
+                    statusText = t("cropClimateSub");
+                    badgeClass = "badge-delay";
+                    reasonText = `मिट्टी का पीएच सही है, लेकिन वर्तमान मौसम (${formatTemp(temp)}, ${hum}%) आदर्श सीमा (${crop.minT}-${crop.maxT}${tempUnit}) से बाहर है।`;
+                } else if (!climateOk && !phOk) {
+                    statusText = t("cropNotRec");
+                    badgeClass = "badge-delay";
+                    reasonText = `वर्तमान में इस फसल के लिए न तो मौसम और न ही मिट्टी का पीएच अनुकूल है।`;
+                }
+            } else {
+                reasonText = `Both climate (${formatTemp(temp)}, ${hum}%) and soil pH (${ph.toFixed(1)}) are in optimal range.`;
+                if (climateOk && !phOk) {
+                    statusText = t("cropRemedyPh");
+                    badgeClass = "badge-caution";
+                    const remedyWord = ph < crop.minPh ? t("limeWord") : t("gypsumWord");
+                    reasonText = `Climate is ideal, but soil pH (${ph.toFixed(1)}) is outside tolerance (${crop.minPh} - ${crop.maxPh}). Apply ${remedyWord} before planting.`;
+                } else if (!climateOk && phOk) {
+                    statusText = t("cropClimateSub");
+                    badgeClass = "badge-delay";
+                    reasonText = `Soil pH is suitable, but current weather (${formatTemp(temp)}, ${hum}%) is out of optimal band (${crop.minT}-${crop.maxT}${tempUnit}).`;
+                } else if (!climateOk && !phOk) {
+                    statusText = t("cropNotRec");
+                    badgeClass = "badge-delay";
+                    reasonText = `Neither climate nor soil pH is currently suitable for this crop.`;
+                }
             }
 
             const card = document.createElement("div");
@@ -2132,23 +2857,23 @@
                 <div>
                     <div class="crop-card-top">
                         <div>
-                            <div class="crop-name">${crop.name}</div>
-                            <div class="crop-season-tag">${crop.notes}</div>
+                            <div class="crop-name">${crop.name[currentLang]}</div>
+                            <div class="crop-season-tag">${crop.notes[currentLang]}</div>
                         </div>
                         <span class="crop-score-badge ${badgeClass}">${statusText}</span>
                     </div>
 
                     <div class="crop-specs" style="margin: 12px 0;">
                         <div>
-                            <span>Ideal Temp</span>
-                            <strong>${crop.minT} - ${crop.maxT}°C</strong>
+                            <span>${t("cropIdealTemp")}</span>
+                            <strong>${crop.minT} - ${crop.maxT}${tempUnit}</strong>
                         </div>
                         <div>
-                            <span>Ideal Hum</span>
+                            <span>${t("cropIdealHum")}</span>
                             <strong>${crop.minH}%+</strong>
                         </div>
                         <div>
-                            <span>Target pH</span>
+                            <span>${t("cropTargetPh")}</span>
                             <strong>${crop.minPh} - ${crop.maxPh}</strong>
                         </div>
                     </div>
@@ -2166,14 +2891,21 @@
     // ---------------- UI Theme & Unit Toggles ----------------
     function toggleTemperatureUnit() {
         isFahrenheit = !isFahrenheit;
-        document.getElementById("unitText").innerText = isFahrenheit ? "°F / Imperial" : "°C / Metric";
         renderWeatherUI();
+        renderCropMatrix();
     }
 
     function toggleDarkMode() {
         isDarkMode = !isDarkMode;
         document.body.classList.toggle("dark-theme", isDarkMode);
-        document.getElementById("themeText").innerText = isDarkMode ? "Light Mode" : "Dark Mode";
+        const icon = document.getElementById("themeIcon");
+        if (icon) {
+            icon.className = isDarkMode ? "fa-solid fa-sun" : "fa-solid fa-moon";
+        }
+        const themeText = document.getElementById("themeText");
+        if (themeText) {
+            themeText.innerText = isDarkMode ? "Light Mode" : "Dark Mode";
+        }
     }
 
     // ---------------- PWA Support ----------------
@@ -2190,21 +2922,22 @@
             deferredPrompt.prompt();
             deferredPrompt.userChoice.then(() => {
                 deferredPrompt = null;
-                document.getElementById("pwaInstallBtn").style.display = "none";
+                const btn = document.getElementById("pwaInstallBtn");
+                if (btn) btn.style.display = "none";
             });
         }
     }
 
     function registerServiceWorker() {
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js?v=7').then(reg => {
+            navigator.serviceWorker.register('./sw.js?v=8').then(reg => {
                 reg.update();
             }).catch(err => console.log('SW registration note:', err));
         }
         if ('caches' in window) {
             caches.keys().then(keys => {
                 keys.forEach(k => {
-                    if (k !== 'agriweather-cache-v7') caches.delete(k);
+                    if (k !== 'agriweather-cache-v8') caches.delete(k);
                 });
             });
         }
